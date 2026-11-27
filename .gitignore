@@ -1,0 +1,11 @@
+# Temporary Chrome profiles
+.chrome-temp-*
+
+# Backup and scratch files
+*.bak
+*.bak2
+capture_open_dropdown.py
+
+# Local testing root screenshots
+/screenshot_*.png
+/shot_*.png

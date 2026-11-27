@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>TMKG Tiffin Express</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 66px;
+    overflow-y: scroll !important;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    width: 100%;
+    min-height: 100vh;
+  }
+  main > :first-child { margin-top: 0 !important; }
+  main > :last-child { margin-bottom: 0 !important; }
+}
+
+/* Beautiful, Visible, Slidable Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f7ece5;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5b8b1;
+  border-radius: 6px;
+  border: 2px solid #f7ece5;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #790004;
+}
+
+
+#categories-slider-track::-webkit-scrollbar {
+  display: none !important;
+}
+#categories-slider-track {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.hero-dish-card.active {
+  border-color: #790004 !important;
+  box-shadow: 0 4px 14px rgba(121, 0, 4, 0.15) !important;
+  background-color: #ffffff !important;
+}
+
+/* ========================================================
+   FRAMER MOTION STYLE FLOATING CARDS & 3D SPRING PHYSICS
+   ======================================================== */
+@keyframes framerFloat1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.4deg);
+  }
+}
+
+@keyframes framerFloat2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-11px) rotate(-0.5deg);
+  }
+}
+
+@keyframes framerFloat3 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(0.3deg);
+  }
+}
+
+@keyframes framerFloat4 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-0.4deg);
+  }
+}
+
+.framer-card-wrapper {
+  perspective: 1000px;
+}
+
+.framer-floating-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+  will-change: transform, box-shadow;
+  transform-style: preserve-3d;
+}
+
+/* Individual organic floating cadences */
+.float-card-1 {
+  animation: framerFloat1 5.4s ease-in-out infinite;
+}
+.float-card-2 {
+  animation: framerFloat2 6.2s ease-in-out 0.4s infinite;
+}
+.float-card-3 {
+  animation: framerFloat3 5.8s ease-in-out 0.8s infinite;
+}
+.float-card-4 {
+  animation: framerFloat4 6.5s ease-in-out 1.2s infinite;
+}
+
+/* Pause organic float on hover so interactive 3D spring takes over */
+.framer-card-wrapper:hover .framer-floating-card {
+  animation-play-state: paused;
+}
+
+.framer-floating-card:hover {
+  box-shadow: 0 20px 35px -10px rgba(121, 0, 4, 0.12), 0 10px 18px -6px rgba(0, 0, 0, 0.04);
+}
+
+/* Framer Mouse Spotlight */
+.framer-spotlight {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(121, 0, 4, 0.06), transparent 75%);
+}
+
+.framer-card-wrapper:hover .framer-spotlight {
+  opacity: 1;
+}
+
+/* Staggered Scroll Reveal */
+.framer-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.framer-reveal.in-view {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"outline":"#8d706c","on-primary-fixed":"#410001","secondary":"#964900","surface-tint":"#b12c23","secondary-fixed":"#ffdcc6","on-secondary":"#ffffff","primary-fixed-dim":"#ffb4aa","surface-container":"#f7ece5","surface-variant":"#ebe0da","paper-subtle":"#F4EFE6","background":"#fff8f5","tertiary-fixed":"#bcf0ae","on-secondary-fixed-variant":"#723600","paper-card":"#FFFFFF","outline-variant":"#e1bfba","inverse-primary":"#ffb4aa","on-secondary-fixed":"#311400","hygiene-gold":"#B45309","error":"#ba1a1a","primary":"#790004","secondary-container":"#fd8f37","on-tertiary-fixed":"#002201","on-error":"#ffffff","on-primary-container":"#ffaea3","on-surface":"#201b17","on-tertiary-fixed-variant":"#23501e","surface-container-highest":"#ebe0da","tertiary-container":"#2d5a27","on-background":"#201b17","pure-veg-green":"#0B7D3B","surface-container-high":"#f1e6df","paper-base":"#FAF7F2","on-primary":"#ffffff","tertiary":"#154212","on-surface-variant":"#59413d","on-secondary-container":"#673000","surface-dim":"#e3d8d1","on-tertiary-container":"#9dd090","secondary-fixed-dim":"#ffb786","surface-container-lowest":"#ffffff","tertiary-fixed-dim":"#a1d494","on-error-container":"#93000a","error-container":"#ffdad6","inverse-on-surface":"#faefe8","inverse-surface":"#352f2b","surface":"#fff8f5","primary-fixed":"#ffdad5","primary-container":"#9c1c16","surface-container-low":"#fdf1eb","on-primary-fixed-variant":"#8f110e","on-tertiary":"#ffffff","ink-muted":"#59534C","border-warm":"#E5DDD0","surface-bright":"#fff8f5"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-sm":"0.5rem","space-md":"1rem","margin":"1rem","gutter-desktop":"2rem","margin-desktop":"3rem","space-xs":"0.25rem","gutter":"1rem","gutter-tablet":"1.5rem","space-lg":"1.5rem","space-xl":"2.5rem","margin-tablet":"2rem"},"fontFamily":{"body-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"price-md":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"headline-lg-mobile":["Playfair Display"],"body-md":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"subheading":["Plus Jakarta Sans"],"display-mobile":["Playfair Display"],"headline-md":["Playfair Display"],"price-lg":["Plus Jakarta Sans"],"headline-lg":["Playfair Display"],"headline-sm":["Playfair Display"],"display":["Playfair Display"]},"fontSize":{"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"price-md":["16px",{"lineHeight":"20px","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-lg-mobile":["26px",{"lineHeight":"32px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"subheading":["18px",{"lineHeight":"24px","fontWeight":"600"}],"display-mobile":["34px",{"lineHeight":"40px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"30px","fontWeight":"500"}],"price-lg":["20px",{"lineHeight":"24px","fontWeight":"700"}],"headline-lg":["32px",{"lineHeight":"38px","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"26px","fontWeight":"500"}],"display":["44px",{"lineHeight":"52px","letterSpacing":"-0.02em","fontWeight":"600"}]}}}};</script></head><body class="bg-paper-base font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 shadow-sm overflow-hidden w-full max-w-full">
+  <!-- SHORT & CLEAR MAIN NAVBAR -->
+  <nav class="w-full bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E5DDD0]">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo & Name -->
+      <a href="#" class="flex items-center gap-2 shrink min-w-0 group">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEPXbZDjNgAJJFehZFZBc6Y0TrN2MG-JQ26Tw2EdhxhhSVP97Q2eiVJj37tYGEhgwlV2y8s8TmVK0V7aBxDFAYFkyKzY-i4J9KIJk8pFqm65xy669fYvWaCM0m4mTI3Q4Ob49nihg0m3ola40Wq9XONB0W53U-3z8fDhZkoO3XNj7x0ntqbhuuyv7fYeT60zpphdMqhP8or7b6uJ_h64UJJ8bCdwlLELw3SGhvGLQG" alt="TMKG Tiffin Express" class="h-8 sm:h-9 w-auto object-contain shrink-0 group-hover:scale-105 transition-transform"/>
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="font-serif font-bold text-base md:text-lg text-primary tracking-tight leading-none truncate">TMKG Tiffin Express</span>
+          </div>
+          <span class="text-[10px] sm:text-[11px] text-ink-muted truncate">Park Central, B15 • Homestyle Food</span>
+        </div>
+      </a>
+
+      <!-- Clear, Concise Nav Links -->
+      <div class="hidden lg:flex items-center gap-6 text-sm font-semibold text-on-surface">
+        <a href="#about-tiffin-service" class="hover:text-primary transition-colors">About Us</a>
+        <a href="#signature-tiffins" class="hover:text-primary transition-colors">Our Tiffins</a>
+        <a href="#build-tiffin" class="hover:text-primary transition-colors">Build Your Own</a>
+        <a href="#weekly-tiffin" class="hover:text-primary transition-colors">Weekly Plan</a>
+        <a href="#contact-and-pickup" class="hover:text-primary transition-colors">Pickup &amp; Delivery</a>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="https://wa.me/447557657304" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-pure-veg-green text-white text-xs font-bold shadow-xs hover:bg-emerald-700 transition-colors">
+          <span class="material-symbols-outlined text-[16px]">chat</span>
+          <span>WhatsApp</span>
+        </a>
+        
+        <button onclick="openCartDrawer()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-lg bg-primary text-white text-xs font-bold shadow-xs hover:bg-primary-container transition-all shrink-0">
+          <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+          <span id="nav-cart-btn-label"><span class="sm:hidden">£0.00</span><span class="hidden sm:inline">Basket (£0.00)</span></span>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-lg text-on-surface hover:bg-paper-subtle transition-colors" type="button" aria-label="Toggle Menu">
+          <span class="material-symbols-outlined text-[24px]">menu</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-nav-menu" class="hidden lg:hidden bg-paper-card border-t border-border-warm px-4 py-3 space-y-2">
+      <a href="#about-tiffin-service" onclick="toggleMobileNav()" class="block py-2 text-sm font-semibold text-on-surface hover:text-primary">About TMKG Tiffin Service</a>
+      <a href="#signature-tiffins" onclick="toggleMobileNav()" class="block py-2 text-sm font-semibold text-on-surface hover:text-primary">Our Tiffins</a>
+      <a href="#build-tiffin" onclick="toggleMobileNav()" class="block py-2 text-sm font-semibold text-on-surface hover:text-primary">Build Your Own Tiffin</a>
+      <a href="#weekly-tiffin" onclick="toggleMobileNav()" class="block py-2 text-sm font-semibold text-on-surface hover:text-primary">Weekly Subscription (Save 15%)</a>
+      <a href="#contact-and-pickup" onclick="toggleMobileNav()" class="block py-2 text-sm font-semibold text-on-surface hover:text-primary">Pickup &amp; Delivery Location</a>
+      <div class="pt-2 border-t border-border-warm flex items-center justify-between text-xs text-ink-muted">
+        <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary">location_on</span><span>48 Alfred Knight Way, B15 2BH</span></span>
+        <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-emerald-600">call</span><span>07557 657304</span></span>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="w-full pt-16 bg-paper-base min-h-screen"><div class="flex flex-col w-full">
+<!-- ========================================== -->
+<!-- BHARATBN-INSPIRED CENTERED HERO & QUICK-ORDER -->
+<!-- ========================================== -->
+<section class="relative w-full overflow-visible z-20 bg-gradient-to-b from-[#FAF7F2] via-white to-[#FAF7F2] pt-8 pb-10 sm:pt-10 sm:pb-12 border-b border-border-warm/60">
+  <!-- Subtle decorative ambient glows clipped safely -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none -z-10">
+    <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-[90vw] max-w-[46rem] h-64 bg-orange-100/50 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+    
+    
+
+    <!-- Centered High-Impact 2-Line Headline -->
+    <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight leading-[1.25] max-w-5xl mx-auto">
+      <span class="block">Authentic Indian Homestyle Tiffins.</span>
+      <span class="block text-primary font-display mt-1">Delivered Warm Across Birmingham.</span>
+    </h1>
+
+    <!-- Centered Shortened Explanatory Subtitle -->
+    <p class="mt-3 text-xs sm:text-sm md:text-base text-ink-muted max-w-2xl mx-auto leading-relaxed">
+      Wholesome <strong>100% Pure Vegetarian</strong> daily homestyle meals &mdash; freshly cooked in desi ghee and delivered warm to your doorstep, or ready for 20-min express store pickup.
+    </p>
+
+    <!-- Floating Interactive Quick-Order Bar (Custom Rich Dropdown System) -->
+    <div id="quick-order-bar-container" class="mt-6 max-w-4xl mx-auto bg-white rounded-2xl md:rounded-full shadow-lg border border-border-warm p-2 sm:p-2.5 transition-all hover:shadow-xl relative z-30">
+      <div class="flex flex-col md:flex-row items-stretch md:items-center divide-y md:divide-y-0 md:divide-x divide-border-warm/80 gap-2 md:gap-0">
+        
+        <!-- Segment 1: Service Mode Custom Dropdown -->
+        <div class="relative flex-1 group" id="dropdown-group-mode">
+          <button type="button" onclick="toggleQuickDropdown('mode')" id="dropdown-btn-mode" class="w-full px-4 py-2 text-left rounded-xl hover:bg-paper-subtle/80 transition-colors flex items-center justify-between gap-2 cursor-pointer focus:outline-none" aria-haspopup="listbox" aria-expanded="false">
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-ink-muted/80 mb-0.5 flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px] text-primary">delivery_dining</span>
+                <span>Service Mode</span>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="label-mode-title" class="font-bold text-xs sm:text-sm text-on-surface">Store Pickup</span>
+                <span id="label-mode-badge" class="text-[10px] font-bold text-pure-veg-green bg-pure-veg-green/10 px-1.5 py-0.5 rounded shrink-0">Free • 20m</span>
+              </div>
+            </div>
+            <span id="arrow-mode" class="material-symbols-outlined text-[18px] text-ink-muted/60 transition-transform duration-200 shrink-0">expand_more</span>
+          </button>
+
+          <!-- Custom Floating Menu: Service Mode -->
+          <div id="menu-mode" class="hidden absolute left-0 top-full mt-2 w-full min-w-[280px] sm:min-w-[310px] bg-white rounded-2xl shadow-2xl border border-border-warm p-2 z-50">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-ink-muted/70 px-3 py-1.5">Select Fulfillment</div>
+            
+            <!-- Option: Pickup -->
+            <button type="button" onclick="selectQuickOption('mode', 'pickup', 'Store Pickup', 'Free • 20m')" class="quick-opt-mode w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-paper-subtle text-left transition-colors cursor-pointer group/opt bg-primary/5 border border-primary/20" data-value="pickup">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-pure-veg-green/10 text-pure-veg-green flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">storefront</span>
+                </div>
+                <div>
+                  <div class="font-bold text-xs sm:text-sm text-on-surface">Store Pickup</div>
+                  <div class="text-[11px] text-ink-muted">Ready in 20 mins • Park Central B15</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold text-pure-veg-green bg-green-50 border border-green-200 px-2 py-0.5 rounded-md">FREE</span>
+                <span class="material-symbols-outlined text-[18px] text-primary opt-check">check_circle</span>
+              </div>
+            </button>
+
+            <!-- Option: Delivery -->
+            <button type="button" onclick="selectQuickOption('mode', 'delivery', 'Doorstep Delivery', 'From £1.50')" class="quick-opt-mode w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-paper-subtle text-left transition-colors cursor-pointer group/opt mt-1 border border-transparent" data-value="delivery">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">moped</span>
+                </div>
+                <div>
+                  <div class="font-bold text-xs sm:text-sm text-on-surface">Doorstep Delivery</div>
+                  <div class="text-[11px] text-ink-muted">Hot thermal insulated drop across B1–B17</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold text-on-surface bg-paper-subtle px-2 py-0.5 rounded-md">£1.50</span>
+                <span class="material-symbols-outlined text-[18px] text-primary opt-check hidden">check_circle</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Segment 2: Meal Time Custom Dropdown -->
+        <div class="relative flex-1 group" id="dropdown-group-slot">
+          <button type="button" onclick="toggleQuickDropdown('slot')" id="dropdown-btn-slot" class="w-full px-4 py-2 text-left rounded-xl hover:bg-paper-subtle/80 transition-colors flex items-center justify-between gap-2 cursor-pointer focus:outline-none" aria-haspopup="listbox" aria-expanded="false">
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-ink-muted/80 mb-0.5 flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px] text-secondary">schedule</span>
+                <span>Meal Time</span>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="label-slot-title" class="font-bold text-xs sm:text-sm text-on-surface">Lunch Service</span>
+                <span id="label-slot-badge" class="text-[10px] font-bold text-secondary bg-secondary/10 px-1.5 py-0.5 rounded shrink-0">11:30 – 14:30</span>
+              </div>
+            </div>
+            <span id="arrow-slot" class="material-symbols-outlined text-[18px] text-ink-muted/60 transition-transform duration-200 shrink-0">expand_more</span>
+          </button>
+
+          <!-- Custom Floating Menu: Meal Time -->
+          <div id="menu-slot" class="hidden absolute left-0 top-full mt-2 w-full min-w-[280px] sm:min-w-[310px] bg-white rounded-2xl shadow-2xl border border-border-warm p-2 z-50">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-ink-muted/70 px-3 py-1.5">Select Service Window</div>
+            
+            <!-- Option: Lunch -->
+            <button type="button" onclick="selectQuickOption('slot', 'lunch', 'Lunch Service', '11:30 – 14:30')" class="quick-opt-slot w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-paper-subtle text-left transition-colors cursor-pointer group/opt bg-primary/5 border border-primary/20" data-value="lunch">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">light_mode</span>
+                </div>
+                <div>
+                  <div class="font-bold text-xs sm:text-sm text-on-surface">Lunch Service</div>
+                  <div class="text-[11px] text-ink-muted">Fresh noon batch • 11:30 to 14:30</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold text-secondary bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">Order by 10:30</span>
+                <span class="material-symbols-outlined text-[18px] text-primary opt-check">check_circle</span>
+              </div>
+            </button>
+
+            <!-- Option: Dinner -->
+            <button type="button" onclick="selectQuickOption('slot', 'dinner', 'Dinner Service', '18:00 – 21:00')" class="quick-opt-slot w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-paper-subtle text-left transition-colors cursor-pointer group/opt mt-1 border border-transparent" data-value="dinner">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-700 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+                </div>
+                <div>
+                  <div class="font-bold text-xs sm:text-sm text-on-surface">Dinner Service</div>
+                  <div class="text-[11px] text-ink-muted">Evening hot feast • 18:00 to 21:00</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold text-on-surface bg-paper-subtle px-2 py-0.5 rounded-md">Order by 16:30</span>
+                <span class="material-symbols-outlined text-[18px] text-primary opt-check hidden">check_circle</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Segment 3: Tiffin Selection Custom Dropdown -->
+        <div class="relative flex-[1.4] group" id="dropdown-group-plan">
+          <button type="button" onclick="toggleQuickDropdown('plan')" id="dropdown-btn-plan" class="w-full px-4 py-2 text-left rounded-xl hover:bg-paper-subtle/80 transition-colors flex items-center justify-between gap-2 cursor-pointer focus:outline-none" aria-haspopup="listbox" aria-expanded="false">
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-ink-muted/80 mb-0.5 flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px] text-pure-veg-green">lunch_dining</span>
+                <span>Select Tiffin</span>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="label-plan-title" class="font-bold text-xs sm:text-sm text-on-surface">Classic 3-Tier Dabba</span>
+                <span id="label-plan-badge" class="text-[10px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded shrink-0">£8.99</span>
+              </div>
+            </div>
+            <span id="arrow-plan" class="material-symbols-outlined text-[18px] text-ink-muted/60 transition-transform duration-200 shrink-0">expand_more</span>
+          </button>
+
+          <!-- Custom Floating Menu: Select Tiffin -->
+          <div id="menu-plan" class="hidden absolute left-0 md:left-auto md:right-0 top-full mt-2 w-full min-w-[300px] sm:min-w-[340px] bg-white rounded-2xl shadow-2xl border border-border-warm p-2 z-50">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-ink-muted/70 px-3 py-1.5">Choose Tiffin Package</div>
+            
+            <!-- Option 1: Classic 3-Tier -->
+            <button type="button" onclick="selectQuickOption('plan', 'classic', 'Classic 3-Tier Dabba', '£8.99')" class="quick-opt-plan w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-paper-subtle text-left transition-colors cursor-pointer group/opt bg-primary/5 border border-primary/20" data-value="classic">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">lunch_dining</span>
+                </div>
+                <div>
+                  <div class="font-bold text-xs sm:text-sm text-on-surface flex items-center gap-1.5">
+                    <span>Classic 3-Tier Dabba</span>
+                    <span class="text-[9px] font-bold text-white bg-primary px-1.5 py-0.2 rounded-full">POPULAR</span>
+                  </div>
+                  <div class="text-[11px] text-ink-muted">4 Phulkas, Shahi Paneer, Bhindi Masala &amp; Dal</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-primary">£8.99</span>
+                <span class="material-symbols-outlined text-[18px] text-primary opt-check">check_circle</span>
+              </div>
+            </button>
+
+            <!-- Option 2: Essential 2-Tier -->
+            <button type="button" onclick="selectQuickOption('plan', 'essential', 'Essential 2-Tier Lunch', '£6.99')" class="quick-opt-plan w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-paper-subtle text-left transition-colors cursor-pointer group/opt mt-1 border border-transparent" data-value="essential">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-700 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+                </div>
+                <div>
+                  <div class="font-bold text-xs sm:text-sm text-on-surface">Essential 2-Tier Lunch</div>
+                  <div class="text-[11px] text-ink-muted">3 Phulkas, Seasonal Sabzi, Dal &amp; Rice</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-on-surface">£6.99</span>
+                <span class="material-symbols-outlined text-[18px] text-primary opt-check hidden">check_circle</span>
+              </div>
+            </button>
+
+            <!-- Option 3: Royal Maharaja -->
+            <button type="button" onclick="selectQuickOption('plan', 'royal', 'Royal Maharaja Feast', '£11.99')" class="quick-opt-plan w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-paper-subtle text-left transition-colors cursor-pointer group/opt mt-1 border border-transparent" data-value="royal">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-700 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">crown</span>
+                </div>
+                <div>
+                  <div class="font-bold text-xs sm:text-sm text-on-surface">Royal Maharaja Feast</div>
+                  <div class="text-[11px] text-ink-muted">Thepla, Roti, 2 Curries, Pulao &amp; Gulab Jamun</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-on-surface">£11.99</span>
+                <span class="material-symbols-outlined text-[18px] text-primary opt-check hidden">check_circle</span>
+              </div>
+            </button>
+
+            <!-- Option 4: 100% Shuddh Jain -->
+            <button type="button" onclick="selectQuickOption('plan', 'jain', '100% Shuddh Jain Tiffin', '£8.99')" class="quick-opt-plan w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-paper-subtle text-left transition-colors cursor-pointer group/opt mt-1 border border-transparent" data-value="jain">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-pure-veg-green/10 text-pure-veg-green flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">eco</span>
+                </div>
+                <div>
+                  <div class="font-bold text-xs sm:text-sm text-on-surface">100% Shuddh Jain Tiffin</div>
+                  <div class="text-[11px] text-ink-muted">Strictly No Onion/Garlic • Sattvic Ghee Preparation</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-pure-veg-green">£8.99</span>
+                <span class="material-symbols-outlined text-[18px] text-primary opt-check hidden">check_circle</span>
+              </div>
+            </button>
+
+            <!-- Option 5: Build Custom -->
+            <button type="button" onclick="selectQuickOption('plan', 'custom', 'Build Custom Dabba', 'Custom')" class="quick-opt-plan w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-paper-subtle text-left transition-colors cursor-pointer group/opt mt-1 border border-transparent" data-value="custom">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">tune</span>
+                </div>
+                <div>
+                  <div class="font-bold text-xs sm:text-sm text-on-surface">Build Custom Dabba</div>
+                  <div class="text-[11px] text-ink-muted">Pick your breads, curries, dals &amp; sweets</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-md">Custom</span>
+                <span class="material-symbols-outlined text-[18px] text-primary opt-check hidden">check_circle</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hidden inputs storing the active form values -->
+        <input type="hidden" id="quick-order-mode" value="pickup" />
+        <input type="hidden" id="quick-meal-slot" value="lunch" />
+        <input type="hidden" id="quick-tiffin-plan" value="classic" />
+
+        <!-- Action Button -->
+        <div class="pt-2 md:pt-0 md:pl-2 shrink-0">
+          <button onclick="handleQuickOrderBar()" class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-container text-white px-7 py-3.5 rounded-xl md:rounded-full font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">shopping_cart</span>
+            <span>Order Now</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- End Floating Interactive Quick-Order Bar -->
+
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- BHARATBN-STYLE CATEGORIES INTERACTIVE SLIDER -->
+<!-- ========================================== -->
+<section class="w-full py-6 sm:py-8 bg-paper-base border-b border-border-warm/60">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header with Underline Accent and Slide Controls -->
+    <div class="flex items-center justify-between mb-6 pb-2 border-b border-border-warm/60 flex-wrap gap-4">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight font-serif">Categories</h2>
+        <div class="h-1 w-12 bg-primary rounded-full mt-1.5"></div>
+      </div>
+
+      <!-- Slide Navigation Arrows & Menu Link -->
+      <div class="flex items-center gap-3">
+        <!-- Interactive Slide Buttons (Slide Left / Right) -->
+        <div class="flex items-center gap-2">
+          <button onclick="slideCategories(-1)" aria-label="Slide Left" class="w-9 h-9 rounded-full bg-white border border-border-warm text-on-surface hover:bg-paper-subtle hover:border-primary hover:text-primary flex items-center justify-center shadow-xs transition-all active:scale-90 cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+          </button>
+          <button onclick="slideCategories(1)" aria-label="Slide Right" class="w-9 h-9 rounded-full bg-white border border-border-warm text-on-surface hover:bg-paper-subtle hover:border-primary hover:text-primary flex items-center justify-center shadow-xs transition-all active:scale-90 cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+          </button>
+        </div>
+
+        <a href="#signature-tiffins" class="text-xs sm:text-sm font-bold text-primary hover:underline flex items-center gap-1 group ml-1">
+          <span>View Full Menu</span>
+          <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Interactive Touch & Mouse Draggable Horizontal Slider Track -->
+    <div id="categories-slider-track" class="flex gap-4 overflow-x-auto pb-4 pt-1 px-1 cursor-grab active:cursor-grabbing select-none" style="scrollbar-width: none; -ms-overflow-style: none; touch-action: pan-x pan-y;">
+      
+      <!-- Slide 1: Daily 3-Tier Dabba -->
+      <a href="#signature-tiffins" class="w-[260px] sm:w-[280px] shrink-0 group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-border-warm/80 bg-paper-card transition-all flex flex-col hover:-translate-y-1 duration-300">
+        <div class="relative h-40 overflow-hidden bg-paper-subtle">
+          <img src="images/curry-tier.jpg" alt="Daily 3-Tier Tiffin" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+          <span class="absolute top-2 left-2 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">Most Popular</span>
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+            <h3 class="font-bold text-base leading-tight drop-shadow-xs">Daily 3-Tier Dabba</h3>
+            <p class="text-[11px] text-white/85 font-medium">From £8.99 • Complete Meal</p>
+          </div>
+        </div>
+        <div class="p-3 bg-paper-card flex items-center justify-between text-xs text-ink-muted font-medium">
+          <span>Phulkas + 2 Sabzis + Dal</span>
+          <span class="text-primary font-bold">Order →</span>
+        </div>
+      </a>
+
+      <!-- Slide 2: Build Your Own Dabba -->
+      <a href="#build-tiffin" class="w-[260px] sm:w-[280px] shrink-0 group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-border-warm/80 bg-paper-card transition-all flex flex-col hover:-translate-y-1 duration-300">
+        <div class="relative h-40 overflow-hidden bg-paper-subtle">
+          <img src="images/phulkas-tier.jpg" alt="Build Your Own Tiffin" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+          <span class="absolute top-2 left-2 bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">Custom</span>
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+            <h3 class="font-bold text-base leading-tight drop-shadow-xs">Build Your Dabba</h3>
+            <p class="text-[11px] text-white/85 font-medium">100% Personalised</p>
+          </div>
+        </div>
+        <div class="p-3 bg-paper-card flex items-center justify-between text-xs text-ink-muted font-medium">
+          <span>Pick rotis, curries & dal</span>
+          <span class="text-primary font-bold">Build →</span>
+        </div>
+      </a>
+
+      <!-- Slide 3: Weekly Meal Plans -->
+      <a href="#weekly-plans" class="w-[260px] sm:w-[280px] shrink-0 group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-border-warm/80 bg-paper-card transition-all flex flex-col hover:-translate-y-1 duration-300">
+        <div class="relative h-40 overflow-hidden bg-paper-subtle">
+          <img src="images/dalrice-tier.jpg" alt="Weekly Tiffin Subscription" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+          <span class="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">Save 15%</span>
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+            <h3 class="font-bold text-base leading-tight drop-shadow-xs">Weekly Meal Plan</h3>
+            <p class="text-[11px] text-white/85 font-medium">5 or 7 Days Subscription</p>
+          </div>
+        </div>
+        <div class="p-3 bg-paper-card flex items-center justify-between text-xs text-ink-muted font-medium">
+          <span>Free Daily Delivery</span>
+          <span class="text-primary font-bold">Subscribe →</span>
+        </div>
+      </a>
+
+      <!-- Slide 4: Shuddh Jain Food -->
+      <a href="#signature-tiffins" class="w-[260px] sm:w-[280px] shrink-0 group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-border-warm/80 bg-paper-card transition-all flex flex-col hover:-translate-y-1 duration-300">
+        <div class="relative h-40 overflow-hidden bg-paper-subtle">
+          <img src="images/curry-tier.jpg" alt="100% Shuddh Jain Tiffin" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+          <span class="absolute top-2 left-2 bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">100% Jain</span>
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+            <h3 class="font-bold text-base leading-tight drop-shadow-xs">Shuddh Jain Food</h3>
+            <p class="text-[11px] text-white/85 font-medium">No Onion • No Garlic</p>
+          </div>
+        </div>
+        <div class="p-3 bg-paper-card flex items-center justify-between text-xs text-ink-muted font-medium">
+          <span>Pure Sattvic Ghee Meals</span>
+          <span class="text-primary font-bold">View →</span>
+        </div>
+      </a>
+
+      <!-- Slide 5: Essential 2-Tier Lunch -->
+      <a href="#signature-tiffins" class="w-[260px] sm:w-[280px] shrink-0 group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-border-warm/80 bg-paper-card transition-all flex flex-col hover:-translate-y-1 duration-300">
+        <div class="relative h-40 overflow-hidden bg-paper-subtle">
+          <img src="images/dalrice-tier.jpg" alt="Essential 2-Tier Tiffin" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+          <span class="absolute top-2 left-2 bg-[#201b17] text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">Everyday Saver</span>
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+            <h3 class="font-bold text-base leading-tight drop-shadow-xs">Essential 2-Tier</h3>
+            <p class="text-[11px] text-white/85 font-medium">From £6.99 • Light & Healthy</p>
+          </div>
+        </div>
+        <div class="p-3 bg-paper-card flex items-center justify-between text-xs text-ink-muted font-medium">
+          <span>3x Phulkas + Sabzi + Dal</span>
+          <span class="text-primary font-bold">Order →</span>
+        </div>
+      </a>
+
+      <!-- Slide 6: Express Store Pickup -->
+      <a href="#pickup-delivery" class="w-[260px] sm:w-[280px] shrink-0 group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-border-warm/80 bg-paper-card transition-all flex flex-col hover:-translate-y-1 duration-300">
+        <div class="relative h-40 overflow-hidden bg-paper-subtle">
+          <img src="images/phulkas-tier.jpg" alt="Express Store Pickup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+          <span class="absolute top-2 left-2 bg-secondary text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">Park Central</span>
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+            <h3 class="font-bold text-base leading-tight drop-shadow-xs">20m Store Pickup</h3>
+            <p class="text-[11px] text-white/85 font-medium">48 Alfred Knight Way</p>
+          </div>
+        </div>
+        <div class="p-3 bg-paper-card flex items-center justify-between text-xs text-ink-muted font-medium">
+          <span>Ready Hot in 20 Mins</span>
+          <span class="text-primary font-bold">Map →</span>
+        </div>
+      </a>
+
+      
+      <!-- Slide 1: Daily 3-Tier Dabba -->
+      <a href="#signature-tiffins" class="w-[260px] sm:w-[280px] shrink-0 group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-border-warm/80 bg-paper-card transition-all flex flex-col hover:-translate-y-1 duration-300">
+        <div class="relative h-40 overflow-hidden bg-paper-subtle">
+          <img src="images/curry-tier.jpg" alt="Daily 3-Tier Tiffin" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+          <span class="absolute top-2 left-2 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">Most Popular</span>
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+            <h3 class="font-bold text-base leading-tight drop-shadow-xs">Daily 3-Tier Dabba</h3>
+            <p class="text-[11px] text-white/85 font-medium">From £8.99 • Complete Meal</p>
+          </div>
+        </div>
+        <div class="p-3 bg-paper-card flex items-center justify-between text-xs text-ink-muted font-medium">
+          <span>Phulkas + 2 Sabzis + Dal</span>
+          <span class="text-primary font-bold">Order →</span>
+        </div>
+      </a>
+
+      <!-- Slide 2: Build Your Own Dabba -->
+      <a href="#build-tiffin" class="w-[260px] sm:w-[280px] shrink-0 group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-border-warm/80 bg-paper-card transition-all flex flex-col hover:-translate-y-1 duration-300">
+        <div class="relative h-40 overflow-hidden bg-paper-subtle">
+          <img src="images/phulkas-tier.jpg" alt="Build Your Own Tiffin" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+          <span class="absolute top-2 left-2 bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">Custom</span>
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+            <h3 class="font-bold text-base leading-tight drop-shadow-xs">Build Your Dabba</h3>
+            <p class="text-[11px] text-white/85 font-medium">100% Personalised</p>
+          </div>
+        </div>
+        <div class="p-3 bg-paper-card flex items-center justify-between text-xs text-ink-muted font-medium">
+          <span>Pick rotis, curries & dal</span>
+          <span class="text-primary font-bold">Build →</span>
+        </div>
+      </a>
+
+      <!-- Slide 3: Weekly Meal Plans -->
+      <a href="#weekly-plans" class="w-[260px] sm:w-[280px] shrink-0 group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-border-warm/80 bg-paper-card transition-all flex flex-col hover:-translate-y-1 duration-300">
+        <div class="relative h-40 overflow-hidden bg-paper-subtle">
+          <img src="images/dalrice-tier.jpg" alt="Weekly Tiffin Subscription" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+          <span class="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">Save 15%</span>
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+            <h3 class="font-bold text-base leading-tight drop-shadow-xs">Weekly Meal Plan</h3>
+            <p class="text-[11px] text-white/85 font-medium">5 or 7 Days Subscription</p>
+          </div>
+        </div>
+        <div class="p-3 bg-paper-card flex items-center justify-between text-xs text-ink-muted font-medium">
+          <span>Free Daily Delivery</span>
+          <span class="text-primary font-bold">Subscribe →</span>
+        </div>
+      </a>
+
+      <!-- Slide 4: Shuddh Jain Food -->
+      <a href="#signature-tiffins" class="w-[260px] sm:w-[280px] shrink-0 group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-border-warm/80 bg-paper-card transition-all flex flex-col hover:-translate-y-1 duration-300">
+        <div class="relative h-40 overflow-hidden bg-paper-subtle">
+          <img src="images/curry-tier.jpg" alt="100% Shuddh Jain Tiffin" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+          <span class="absolute top-2 left-2 bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">100% Jain</span>
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+            <h3 class="font-bold text-base leading-tight drop-shadow-xs">Shuddh Jain Food</h3>
+            <p class="text-[11px] text-white/85 font-medium">No Onion • No Garlic</p>
+          </div>
+        </div>
+        <div class="p-3 bg-paper-card flex items-center justify-between text-xs text-ink-muted font-medium">
+          <span>Pure Sattvic Ghee Meals</span>
+          <span class="text-primary font-bold">View →</span>
+        </div>
+      </a>
+
+      <!-- Slide 5: Essential 2-Tier Lunch -->
+      <a href="#signature-tiffins" class="w-[260px] sm:w-[280px] shrink-0 group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-border-warm/80 bg-paper-card transition-all flex flex-col hover:-translate-y-1 duration-300">
+        <div class="relative h-40 overflow-hidden bg-paper-subtle">
+          <img src="images/dalrice-tier.jpg" alt="Essential 2-Tier Tiffin" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+          <span class="absolute top-2 left-2 bg-[#201b17] text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">Everyday Saver</span>
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+            <h3 class="font-bold text-base leading-tight drop-shadow-xs">Essential 2-Tier</h3>
+            <p class="text-[11px] text-white/85 font-medium">From £6.99 • Light & Healthy</p>
+          </div>
+        </div>
+        <div class="p-3 bg-paper-card flex items-center justify-between text-xs text-ink-muted font-medium">
+          <span>3x Phulkas + Sabzi + Dal</span>
+          <span class="text-primary font-bold">Order →</span>
+        </div>
+      </a>
+
+      <!-- Slide 6: Express Store Pickup -->
+      <a href="#pickup-delivery" class="w-[260px] sm:w-[280px] shrink-0 group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-border-warm/80 bg-paper-card transition-all flex flex-col hover:-translate-y-1 duration-300">
+        <div class="relative h-40 overflow-hidden bg-paper-subtle">
+          <img src="images/phulkas-tier.jpg" alt="Express Store Pickup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+          <span class="absolute top-2 left-2 bg-secondary text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">Park Central</span>
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+            <h3 class="font-bold text-base leading-tight drop-shadow-xs">20m Store Pickup</h3>
+            <p class="text-[11px] text-white/85 font-medium">48 Alfred Knight Way</p>
+          </div>
+        </div>
+        <div class="p-3 bg-paper-card flex items-center justify-between text-xs text-ink-muted font-medium">
+          <span>Ready Hot in 20 Mins</span>
+          <span class="text-primary font-bold">Map →</span>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Continuous Auto-Slide Hint & Status Indicator -->
+    <div class="flex items-center justify-between pt-2 text-[11px] text-ink-muted/70">
+      <span class="flex items-center gap-1.5 text-ink-muted font-medium">
+       
+      <span class="font-semibold text-primary">6 Tiffin Categories</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- Section 1.5: About Our Service & How Ordering Works (Framer Motion Style Floating Cards) -->
+<section class="w-full py-8 md:py-10 bg-gradient-to-b from-[#FAF7F2] via-white to-[#FAF7F2] border-y border-border-warm relative overflow-hidden" id="about-tiffin-service">
+  
+  <!-- Subtle Ambient Glow Orbs -->
+  <div class="absolute top-1/4 left-10 w-96 h-96 bg-primary/3 rounded-full blur-3xl pointer-events-none -z-10"></div>
+  <div class="absolute bottom-10 right-10 w-96 h-96 bg-amber-500/3 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+  <div class="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
+    
+    <!-- Section Header (Framer Reveal) -->
+    <div class="text-center max-w-3xl mx-auto mb-12 framer-reveal">
+      <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 border border-primary/20 px-3.5 py-1 rounded-full shadow-xs">
+        <span class="material-symbols-outlined text-[14px]">verified</span>
+        <span>About TMKG Foods UK</span>
+      </span>
+      <h2 class="font-headline-lg text-2xl md:text-3xl text-on-surface mt-3 font-bold">
+        Birmingham's Dedicated Indian Tiffin Supplying Agency
+      </h2>
+      <p class="text-sm md:text-base text-ink-muted mt-2.5 leading-relaxed">
+        Missing authentic home-cooked food? <strong>TMKG Foods UK Private Limited</strong> was founded to provide freshly prepared, hygienic, and affordable Indian homestyle "Ghar Ka Khana" to university students, NHS healthcare workers, office professionals, and families across Birmingham.
+      </p>
+    </div>
+
+    <!-- 4 Framer Motion Floating Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+      
+      <!-- Card 1: Doorstep Delivery / Fast Pickup -->
+      <div class="framer-card-wrapper framer-reveal" style="transition-delay: 0.05s;">
+        <div class="framer-floating-card float-card-1 bg-white/95 rounded-2xl p-6 border border-border-warm/90 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-primary/40 relative flex flex-col justify-between h-full group cursor-default">
+          <!-- Top Accent Line -->
+          <div class="h-[3px] bg-gradient-to-r from-primary via-red-500 to-transparent absolute top-0 left-0 right-0"></div>
+          <!-- Framer Spotlight -->
+          <div class="framer-spotlight"></div>
+
+          <div>
+            <!-- Top Row: Icon + Status Pill -->
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-50 to-red-100/70 border border-red-200/60 text-primary flex items-center justify-center shadow-xs group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 relative">
+                <span class="material-symbols-outlined text-2xl">delivery_dining</span>
+                <div class="absolute inset-0 bg-red-400/20 blur-md rounded-xl -z-10 group-hover:opacity-100 opacity-50 transition-opacity"></div>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-50 text-primary border border-red-200/70 flex items-center gap-1 shadow-2xs">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                <span>20m Pickup</span>
+              </span>
+            </div>
+
+            <!-- Title & Body -->
+            <h3 class="font-bold text-base text-on-surface group-hover:text-primary transition-colors mb-2">Pick Up or Doorstep Delivery</h3>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              Order online easily! Pick up fresh in 20 minutes from our kitchen counter at <strong>48 Alfred Knight Way, Park Central (B15 2BH)</strong> or get prompt delivery to your doorstep.
+            </p>
+          </div>
+
+          <!-- Bottom Micro Tag -->
+          <div class="pt-4 mt-4 border-t border-border-warm/60 flex items-center justify-between text-[11px] text-ink-muted font-medium">
+            <span class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-[13px] text-primary">location_on</span>
+              <span>Park Central B15</span>
+            </span>
+            <span class="text-primary font-bold group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
+              <span>Hot &amp; On-Time</span>
+              <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: 100% Shuddh Vegetarian -->
+      <div class="framer-card-wrapper framer-reveal" style="transition-delay: 0.15s;">
+        <div class="framer-floating-card float-card-2 bg-white/95 rounded-2xl p-6 border border-border-warm/90 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-emerald-600/40 relative flex flex-col justify-between h-full group cursor-default">
+          <!-- Top Accent Line -->
+          <div class="h-[3px] bg-gradient-to-r from-emerald-600 via-teal-500 to-transparent absolute top-0 left-0 right-0"></div>
+          <!-- Framer Spotlight -->
+          <div class="framer-spotlight"></div>
+
+          <div>
+            <!-- Top Row: Icon + Status Pill -->
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-50 to-emerald-100/70 border border-emerald-200/60 text-pure-veg-green flex items-center justify-center shadow-xs group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300 relative">
+                <span class="material-symbols-outlined text-2xl">eco</span>
+                <div class="absolute inset-0 bg-emerald-400/20 blur-md rounded-xl -z-10 group-hover:opacity-100 opacity-50 transition-opacity"></div>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 flex items-center gap-1 shadow-2xs">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                <span>100% Shuddh</span>
+              </span>
+            </div>
+
+            <!-- Title & Body -->
+            <h3 class="font-bold text-base text-on-surface group-hover:text-emerald-800 transition-colors mb-2">100% Shuddh Vegetarian</h3>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              Prepared in a strictly vegetarian commercial kitchen using pure desi ghee and hand-ground whole spices. <strong>Jain options</strong> (no onion, no garlic) available daily.
+            </p>
+          </div>
+
+          <!-- Bottom Micro Tag -->
+          <div class="pt-4 mt-4 border-t border-border-warm/60 flex items-center justify-between text-[11px] text-ink-muted font-medium">
+            <span class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-[13px] text-pure-veg-green">check_circle</span>
+              <span>Desi Ghee Meals</span>
+            </span>
+            <span class="text-emerald-700 font-bold group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
+              <span>Jain Friendly</span>
+              <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Authentic 3-Tier Dabba -->
+      <div class="framer-card-wrapper framer-reveal" style="transition-delay: 0.25s;">
+        <div class="framer-floating-card float-card-3 bg-white/95 rounded-2xl p-6 border border-border-warm/90 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-amber-600/40 relative flex flex-col justify-between h-full group cursor-default">
+          <!-- Top Accent Line -->
+          <div class="h-[3px] bg-gradient-to-r from-amber-600 via-yellow-500 to-transparent absolute top-0 left-0 right-0"></div>
+          <!-- Framer Spotlight -->
+          <div class="framer-spotlight"></div>
+
+          <div>
+            <!-- Top Row: Icon + Status Pill -->
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-50 to-amber-100/70 border border-amber-200/60 text-hygiene-gold flex items-center justify-center shadow-xs group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 relative">
+                <span class="material-symbols-outlined text-2xl">lunch_dining</span>
+                <div class="absolute inset-0 bg-amber-400/20 blur-md rounded-xl -z-10 group-hover:opacity-100 opacity-50 transition-opacity"></div>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70 flex items-center gap-1 shadow-2xs">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                <span>Stainless Steel</span>
+              </span>
+            </div>
+
+            <!-- Title & Body -->
+            <h3 class="font-bold text-base text-on-surface group-hover:text-amber-800 transition-colors mb-2">Authentic 3-Tier Dabba</h3>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              Thoughtfully packed in reusable, food-grade thermal stainless steel tiffins that lock in heat and aroma, keeping rotis soft, dals hot, and salads crisp.
+            </p>
+          </div>
+
+          <!-- Bottom Micro Tag -->
+          <div class="pt-4 mt-4 border-t border-border-warm/60 flex items-center justify-between text-[11px] text-ink-muted font-medium">
+            <span class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-[13px] text-amber-700">inventory_2</span>
+              <span>Thermal Insulated</span>
+            </span>
+            <span class="text-amber-700 font-bold group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
+              <span>Eco Reusable</span>
+              <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Flexible Daily & Weekly Plans -->
+      <div class="framer-card-wrapper framer-reveal" style="transition-delay: 0.35s;">
+        <div class="framer-floating-card float-card-4 bg-white/95 rounded-2xl p-6 border border-border-warm/90 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-secondary/40 relative flex flex-col justify-between h-full group cursor-default">
+          <!-- Top Accent Line -->
+          <div class="h-[3px] bg-gradient-to-r from-secondary via-amber-600 to-transparent absolute top-0 left-0 right-0"></div>
+          <!-- Framer Spotlight -->
+          <div class="framer-spotlight"></div>
+
+          <div>
+            <!-- Top Row: Icon + Status Pill -->
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-50 to-blue-100/70 border border-blue-200/60 text-secondary flex items-center justify-center shadow-xs group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300 relative">
+                <span class="material-symbols-outlined text-2xl">calendar_month</span>
+                <div class="absolute inset-0 bg-blue-400/20 blur-md rounded-xl -z-10 group-hover:opacity-100 opacity-50 transition-opacity"></div>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-secondary border border-secondary/30 flex items-center gap-1 shadow-2xs">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                <span>Save 15%</span>
+              </span>
+            </div>
+
+            <!-- Title & Body -->
+            <h3 class="font-bold text-base text-on-surface group-hover:text-secondary transition-colors mb-2">Flexible Daily &amp; Weekly Plans</h3>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              Order a single meal whenever you need, or choose our flexible 5-day / 7-day student &amp; office meal subscriptions to save 15% with free delivery.
+            </p>
+          </div>
+
+          <!-- Bottom Micro Tag -->
+          <div class="pt-4 mt-4 border-t border-border-warm/60 flex items-center justify-between text-[11px] text-ink-muted font-medium">
+            <span class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-[13px] text-blue-600">savings</span>
+              <span>5 or 7 Days</span>
+            </span>
+            <span class="text-secondary font-bold group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
+              <span>Pause Anytime</span>
+              <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 3 Simple Steps: How Online Tiffin Ordering Works (Framer Enhanced) -->
+    <div class="bg-gradient-to-br from-white/95 to-paper-subtle/80 rounded-3xl p-6 md:p-8 border border-border-warm/90 shadow-sm relative overflow-hidden framer-reveal">
+      <div class="text-center mb-8">
+        <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-widest text-secondary bg-secondary/10 px-3 py-0.5 rounded-full">
+          <span>Simple 3-Step Process</span>
+        </span>
+        <h3 class="text-xl md:text-2xl font-bold text-on-surface mt-2 font-serif">How Our Tiffin Service Works</h3>
+        <p class="text-xs md:text-sm text-ink-muted mt-1">From our Park Central kitchen to your table in 3 simple steps</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+        
+        <!-- Step 1 -->
+        <div class="framer-step-card flex flex-col bg-paper-card p-5 rounded-2xl shadow-xs border border-border-warm/80 hover:-translate-y-1.5 hover:shadow-md transition-all duration-300 relative group">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-container text-white font-bold flex items-center justify-center text-sm shadow-xs group-hover:scale-110 transition-transform">1</span>
+            <span class="text-[11px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-md">Step 01</span>
+          </div>
+          <h4 class="font-bold text-sm text-on-surface mb-1.5 group-hover:text-primary transition-colors">Select Your Tiffin Box</h4>
+          <p class="text-xs text-ink-muted leading-relaxed">Choose from our daily signature meals — Essential (£6.99), Classic 3-Tier (£8.99), or Royal Feast (£11.99) — or build your own custom combination.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="framer-step-card flex flex-col bg-paper-card p-5 rounded-2xl shadow-xs border border-border-warm/80 hover:-translate-y-1.5 hover:shadow-md transition-all duration-300 relative group">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-container text-white font-bold flex items-center justify-center text-sm shadow-xs group-hover:scale-110 transition-transform">2</span>
+            <span class="text-[11px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-md">Step 02</span>
+          </div>
+          <h4 class="font-bold text-sm text-on-surface mb-1.5 group-hover:text-primary transition-colors">Choose Delivery or Store Pickup</h4>
+          <p class="text-xs text-ink-muted leading-relaxed">Select Free Store Pickup (ready in 20m from Park Central B15) or Doorstep Delivery for lunch (11:30–14:30) or dinner (18:00–21:00).</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="framer-step-card flex flex-col bg-paper-card p-5 rounded-2xl shadow-xs border border-border-warm/80 hover:-translate-y-1.5 hover:shadow-md transition-all duration-300 relative group">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-container text-white font-bold flex items-center justify-center text-sm shadow-xs group-hover:scale-110 transition-transform">3</span>
+            <span class="text-[11px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-md">Step 03</span>
+          </div>
+          <h4 class="font-bold text-sm text-on-surface mb-1.5 group-hover:text-primary transition-colors">Enjoy Steaming Homestyle Food</h4>
+          <p class="text-xs text-ink-muted leading-relaxed">Order easily online or via WhatsApp. Your wholesome homemade food arrives steaming hot in authentic thermal insulated containers!</p>
+        </div>
+
+      </div>
+
+      <!-- Kitchen Location Strip -->
+      <div class="mt-6 pt-4 border-t border-border-warm flex items-center justify-center text-xs text-ink-muted text-center">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[15px]">storefront</span>
+          </span>
+          <span><strong>Kitchen &amp; Pickup Counter:</strong> 48 Alfred Knight Way, Park Central, Birmingham, B15 2BH</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- Section 2: Three Distinct Signature Tiffins (Non-identical Physical Presentations) -->
+<section class="w-full py-8 md:py-10 bg-paper-base" id="signature-tiffins">
+<div class="max-w-7xl mx-auto px-margin md:px-margin-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-space-sm">
+<div>
+<span class="text-label-md font-label-md text-primary uppercase tracking-widest">Thoughtfully Designed Hardware &amp; Cuisine</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Our Three Signature Tiffin Presentations</h2>
+<p class="font-body-md text-body-md text-ink-muted mt-1 max-w-2xl">
+            Each meal size is engineered with its own unique stainless steel compartment architecture to keep rotis soft, dals steaming hot, and salads cool and crisp.
+          </p>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 text-pure-veg-green text-label-md font-label-md bg-paper-card px-3 py-1.5 rounded-lg shadow-sm">
+<span class="w-3 h-3 rounded-sm border border-pure-veg-green flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-pure-veg-green"></span>
+</span>
+            Guaranteed 100% Shuddh Vegetarian
+          </span>
+</div>
+</div>
+<!-- 3 Tier Grid with distinct physical presentations -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-desktop pt-6">
+<!-- TIFFIN 01: Essential Tiffin (£6.99) - 2 Tier Compact Cylinder -->
+<div class="group flex flex-col bg-paper-card rounded-2xl p-space-md shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-3 right-3 z-10 bg-paper-subtle text-ink-muted text-[11px] font-mono font-bold px-2.5 py-1 rounded-full shadow-xs border border-border-warm">
+            TIFFIN 01 • 2 COMPARTMENTS
+          </div>
+<div class="w-full h-52 rounded-xl overflow-hidden bg-surface-container-low mb-space-md relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A compact dual-tier cylindrical polished stainless steel Indian tiffin box with steaming yellow dal tadka, fresh chapati wrapped in banana leaf, fragrant jeera rice, and artisan spicy mango pickle against a warm terracotta kitchen background in bright daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeB4B1HWhsGVNdm_XN2aa4PBftzVGg591nrDb01hBGpq5dXu1gJU3GOH5_0nzPKTiORIxLWzObu_ytYJWgq3Mmof10BnZU0-lKZ96TYisVFvJ1-qzhGGZIPLRKhgerNbXQTmgWmOU1gZNJy07SA4Z628pE42c1Vszh7HoqHPQ0wRo-PFYv8XcPA3Jnge2gIC49MjZqrIP4cA_L5TnGxknW7LVb6MAqwhjugS-eAMLW"/>
+<div class="absolute bottom-3 left-3 bg-paper-card/90 backdrop-blur-sm px-2.5 py-1 rounded-md text-label-md font-label-md text-on-surface shadow-xs">
+              Everyday Comfort
+            </div>
+</div>
+<div class="flex items-baseline justify-between mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Essential Tiffin</h3>
+<span class="font-price-lg text-price-lg text-primary">£6.99</span>
+</div>
+<p class="font-body-sm text-body-sm text-ink-muted mb-space-md">
+            Wholesome, home-style balanced lunch crafted for daily student and office desk nourishment without feeling heavy.
+          </p>
+<div class="bg-paper-subtle rounded-xl p-space-sm mb-space-md space-y-2 text-body-sm font-body-sm">
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">bakery_dining</span> Breads
+              </span>
+<span>3x Soft Wheat Phulkas / Rotis</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">soup_kitchen</span> Dal / Kadhi
+              </span>
+<span>Homestyle Yellow Dal Tadka</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">nutrition</span> Sabzi
+              </span>
+<span>Seasonal Aloo Gobi Matar</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">rice_bowl</span> Grain
+              </span>
+<span>Steamed Basmati Rice</span>
+</div>
+</div>
+<div class="mt-auto pt-space-xs flex items-center gap-2">
+<button class="w-full py-2.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md shadow-sm hover:bg-primary-container transition-colors flex items-center justify-center gap-2" onclick="selectTiffinForBuilder('Essential', '6.99')" type="button">
+              <span>Customize Essential Tiffin (£6.99)</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+</div>
+</div>
+<!-- TIFFIN 02: Classic Tiffin (£8.99) - 4-Compartment Circular Thali Dabba ("Most Popular") -->
+<div class="group flex flex-col bg-paper-card rounded-2xl p-space-md shadow-xl hover:shadow-2xl transition-all duration-300 relative border-2 border-primary/50 transform lg:-translate-y-2">
+<!-- Featured Badge (Prominent & Never Hidden) -->
+<div class="absolute top-3 right-3 z-20 bg-primary text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-md flex items-center gap-1.5 border border-white/40 tracking-wider uppercase">
+<span class="material-symbols-outlined text-[15px] text-amber-300">local_fire_department</span>
+<span>MOST POPULAR</span>
+</div>
+<div class="w-full h-52 rounded-xl overflow-hidden bg-surface-container-low mb-space-md relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A four-compartment heavy gauge circular stainless steel lunch dabba containing rich Shahi Paneer with cream swirl, vibrant Bhindi Masala dry sabzi, slow simmered Gujarati toor dal, basmati jeera rice, four folded ghee phulkas, and fresh cucumber onion kachumber salad" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfjJUbM0eGbkf751JkOwvZEcwJemu7XeWigy42QbNHE8Iw5uCFg0rmjRegzGNngbZjFpZ4L_9nFI8AeBI_fEKr83PBwytyiHl6P6C8J1tnZEObDvMBIHXqsj4ugovm0uHQ_3RYg2VAZRVjycB97fKmWcvQwi57IdXdHB7qRi2PB4OkcMhOhe0U8-3gwEG1IswQHg6ZLu5tTe2oguzFPiVrvCCTcLoDvDinWFjPEb5x"/>
+<div class="absolute bottom-3 left-3 bg-pure-veg-green text-on-primary px-2.5 py-1 rounded-md text-label-md font-label-md shadow-xs">
+              Complete Thali Feast
+            </div>
+</div>
+<div class="flex items-baseline justify-between mb-2">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Classic Tiffin</h3>
+<span class="text-ink-muted text-body-sm font-body-sm">4-Tier Stacked Presentation</span>
+</div>
+<span class="font-price-lg text-price-lg text-primary">£8.99</span>
+</div>
+<p class="font-body-sm text-body-sm text-ink-muted mb-space-md">
+            Our gold-standard signature lunch dabba. Full multi-course feast featuring premium cottage cheese sabzi, slow-cooked lentils, and chilled masala chaas.
+          </p>
+<div class="bg-paper-subtle rounded-xl p-space-sm mb-space-md space-y-2 text-body-sm font-body-sm">
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">bakery_dining</span> Fresh Breads
+              </span>
+<span>4x Desi Ghee Phulkas</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">soup_kitchen</span> Sabzi 01
+              </span>
+<span>Shahi Paneer Tikka Masala</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">nutrition</span> Sabzi 02
+              </span>
+<span>Crispy Bhindi Kurkuri</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">rice_bowl</span> Dal &amp; Rice
+              </span>
+<span>Dal Tadka &amp; Jeera Basmati</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">local_drink</span> Beverage
+              </span>
+<span>Spiced Masala Chaas (Buttermilk)</span>
+</div>
+</div>
+<div class="mt-auto pt-space-xs flex items-center gap-2">
+<button class="w-full py-3 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg shadow-md hover:bg-primary-container transition-all flex items-center justify-center gap-2" onclick="selectTiffinForBuilder('Classic', '8.99')" type="button">
+              <span>Order Classic Tiffin Feast (£8.99)</span>
+              <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+            </button>
+</div>
+</div>
+<!-- TIFFIN 03: Premium Royal Maharaja (£11.99) - 5 Compartment Rectangular Bento Tray -->
+<div class="group flex flex-col bg-paper-card rounded-2xl p-space-md shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-3 right-3 z-10 bg-hygiene-gold text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs">
+            TIFFIN 03 • ROYAL MAHARAJA
+          </div>
+<div class="w-full h-52 rounded-xl overflow-hidden bg-surface-container-low mb-space-md relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An expansive stainless steel partitioned royal Indian bento thali presentation with Surati Undhiyu, creamy Dal Makhani, saffron infused vegetable pulao, two warm Methi Theplas, two butter rotis, warm syrup soaked Gulab Jamun, boondi raita, and roasted papad" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcWyZd5B5ue7fy-njSZ8KRe4-_s8T8Fh7-fKeCQCIGFHMUMHQJf0g4vL6dI2ctjLrmslns7sRJBGAest5N2aNaaN3NueVJd5_Rzr3HZWhPwjM1ayXLqiJMxodykU0aL57NQQcPOhqOqCgf3IEFPw4DUfv6yJlA4eE-zdEEdIqgX6g8lNwDh7cr9mWk-sv3vpELGT-H0xmTdH1xnSIExjPsgIAHpAThNuRyMXst78VL"/>
+<div class="absolute bottom-3 left-3 bg-paper-card/90 backdrop-blur-sm px-2.5 py-1 rounded-md text-label-md font-label-md text-on-surface shadow-xs">
+              Artisan Gujarati &amp; Royal Punjabi
+            </div>
+</div>
+<div class="flex items-baseline justify-between mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Royal Maharaja</h3>
+<span class="font-price-lg text-price-lg text-primary">£11.99</span>
+</div>
+<p class="font-body-sm text-body-sm text-ink-muted mb-space-md">
+            The ultimate indulgence: authentic slow-simmered regional delicacies, artisan flatbreads, luxury saffron basmati, and freshly made royal mithai.
+          </p>
+<div class="bg-paper-subtle rounded-xl p-space-sm mb-space-md space-y-2 text-body-sm font-body-sm">
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">bakery_dining</span> Breads
+              </span>
+<span>2x Methi Thepla + 2x Ghee Roti</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">soup_kitchen</span> Curries
+              </span>
+<span>Surati Undhiyu &amp; Dal Makhani</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">dinner_dining</span> Paneer Special
+              </span>
+<span>Paneer Butter Masala</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">rice_bowl</span> Rice &amp; Raita
+              </span>
+<span>Saffron Pulao + Boondi Raita</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-hygiene-gold">cake</span> Royal Sweet
+              </span>
+<span>2x Warm Gulab Jamun</span>
+</div>
+</div>
+<div class="mt-auto pt-space-xs flex items-center gap-2">
+<button class="flex-1 py-2.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md shadow-sm hover:bg-primary-container transition-colors" onclick="selectTiffinForBuilder('Royal Maharaja', '11.99')" type="button">
+              Customize (£11.99)
+            </button>
+<button class="px-3 py-2.5 rounded-lg bg-paper-subtle text-on-surface hover:bg-surface-container-high transition-colors" onclick="window.setTiffinState &amp;&amp; window.setTiffinState('exploded')" title="View in 3D" type="button">
+<span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: "Build Your Own Tiffin" Dedicated Interactive Flow -->
+<section class="w-full py-8 md:py-10 bg-surface-container-low" id="build-tiffin">
+<div class="max-w-7xl mx-auto px-margin md:px-margin-desktop">
+<!-- Section Header -->
+<div class="text-center max-w-3xl mx-auto mb-space-lg">
+<span class="text-label-md font-label-md text-pure-veg-green uppercase tracking-wider font-bold">Interactive Meal Configurator</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Build Your Custom Tiffin</h2>
+<p class="font-body-md text-body-md text-ink-muted mt-2">
+          Select your container size, curate your favorite breads, slow-cooked curries, dal variations, and artisan sweets. Watch your subtotal update in real-time.
+        </p>
+</div>
+<!-- Main Configurator Layout: 8 Cols Builder + 4 Cols Sticky Summary Cart -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-start">
+<!-- Left: Step-by-Step Customization Panel -->
+<div class="lg:col-span-8 space-y-space-lg">
+<!-- Step 1: Select Tiffin Tier -->
+<div class="bg-paper-card p-space-md md:p-space-lg rounded-2xl shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-primary text-on-primary font-bold flex items-center justify-center text-label-md font-label-md">1</span>
+<h3 class="font-subheading text-subheading text-on-surface">Choose Base Tiffin Size</h3>
+</div>
+<span class="text-ink-muted text-label-md font-label-md">Tier defines capacity</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm" id="tier-selector-group">
+<!-- Essential -->
+<label class="cursor-pointer">
+<input class="sr-only peer" data-price="6.99" name="tiffin_tier" onchange="updateTierSelection(this)" type="radio" value="Essential"/>
+<div class="p-space-sm rounded-xl bg-paper-subtle peer-checked:bg-surface-container-high peer-checked:shadow-sm transition-all text-left">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Essential</span>
+<span class="font-price-md text-price-md text-primary">£6.99</span>
+</div>
+<span class="text-body-sm font-body-sm text-ink-muted block mt-1">1 Curry, 1 Dal, 3 Rotis, Rice</span>
+</div>
+</label>
+<!-- Classic (Default checked) -->
+<label class="cursor-pointer">
+<input checked="" class="sr-only peer" data-price="8.99" name="tiffin_tier" onchange="updateTierSelection(this)" type="radio" value="Classic"/>
+<div class="p-space-sm rounded-xl bg-paper-subtle peer-checked:bg-surface-container-high peer-checked:shadow-sm transition-all text-left">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Classic</span>
+<span class="font-price-md text-price-md text-primary">£8.99</span>
+</div>
+<span class="text-body-sm font-body-sm text-ink-muted block mt-1">2 Curries, 1 Dal, 4 Rotis, Chaas</span>
+</div>
+</label>
+<!-- Royal -->
+<label class="cursor-pointer">
+<input class="sr-only peer" data-price="11.99" name="tiffin_tier" onchange="updateTierSelection(this)" type="radio" value="Royal Maharaja"/>
+<div class="p-space-sm rounded-xl bg-paper-subtle peer-checked:bg-surface-container-high peer-checked:shadow-sm transition-all text-left">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Royal</span>
+<span class="font-price-md text-price-md text-primary">£11.99</span>
+</div>
+<span class="text-body-sm font-body-sm text-ink-muted block mt-1">3 Curries, 4 Flatbreads, Pulao, Sweet</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Step 2: Choose Food Items with Category Tabs -->
+<div class="bg-paper-card p-space-md md:p-space-lg rounded-2xl shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-primary text-on-primary font-bold flex items-center justify-center text-label-md font-label-md">2</span>
+<h3 class="font-subheading text-subheading text-on-surface">Choose Your Dishes</h3>
+</div>
+<span class="text-label-md font-label-md text-pure-veg-green">Freshly Cooked This Morning</span>
+</div>
+<!-- Category Tabs -->
+<div class="flex items-center gap-2 overflow-x-auto pb-2 mb-space-md border-b border-border-warm/60">
+<button class="category-tab px-4 py-2 rounded-lg text-label-md font-label-md bg-primary text-on-primary shadow-xs whitespace-nowrap" onclick="switchCategoryTab('breads', this)" type="button">
+                Fresh Breads
+              </button>
+<button class="category-tab px-4 py-2 rounded-lg text-label-md font-label-md bg-paper-subtle text-ink-muted hover:text-on-surface whitespace-nowrap" onclick="switchCategoryTab('curries', this)" type="button">
+                Curries &amp; Sabzi
+              </button>
+<button class="category-tab px-4 py-2 rounded-lg text-label-md font-label-md bg-paper-subtle text-ink-muted hover:text-on-surface whitespace-nowrap" onclick="switchCategoryTab('dals', this)" type="button">
+                Dal &amp; Rice
+              </button>
+<button class="category-tab px-4 py-2 rounded-lg text-label-md font-label-md bg-paper-subtle text-ink-muted hover:text-on-surface whitespace-nowrap" onclick="switchCategoryTab('extras', this)" type="button">
+                Extras &amp; Mithai
+              </button>
+</div>
+<!-- TAB 1: BREADS -->
+<div class="category-panel grid grid-cols-1 sm:grid-cols-2 gap-space-sm" id="tab-breads">
+<label class="p-3 rounded-xl bg-paper-subtle hover:bg-surface-container transition-colors cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-3">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-secondary" name="item_bread" onchange="calculateBuildTotal()" type="checkbox" value="Soft Wheat Phulkas (4 pcs)"/>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Soft Wheat Phulkas (4 pcs)</span>
+<span class="text-body-sm font-body-sm text-ink-muted">Hand-rolled, whole wheat, brushed with ghee</span>
+</div>
+</div>
+<span class="font-price-md text-price-md text-on-surface shrink-0">Included</span>
+</label>
+<label class="p-3 rounded-xl bg-paper-subtle hover:bg-surface-container transition-colors cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 rounded text-primary focus:ring-secondary" name="item_bread" onchange="calculateBuildTotal()" type="checkbox" value="Gujarati Methi Thepla (3 pcs)"/>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Gujarati Methi Thepla (3 pcs)</span>
+<span class="text-body-sm font-body-sm text-ink-muted">Fresh fenugreek leaves &amp; ajwain</span>
+</div>
+</div>
+<span class="font-price-md text-price-md text-primary shrink-0">+£0.75</span>
+</label>
+<label class="p-3 rounded-xl bg-paper-subtle hover:bg-surface-container transition-colors cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 rounded text-primary focus:ring-secondary" name="item_bread" onchange="calculateBuildTotal()" type="checkbox" value="Clay Oven Tandoori Roti (2 pcs)"/>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Clay Oven Tandoori Roti (2 pcs)</span>
+<span class="text-body-sm font-body-sm text-ink-muted">Crisp exterior, soft center</span>
+</div>
+</div>
+<span class="font-price-md text-price-md text-primary shrink-0">+£0.50</span>
+</label>
+<label class="p-3 rounded-xl bg-paper-subtle hover:bg-surface-container transition-colors cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 rounded text-primary focus:ring-secondary" name="item_bread" onchange="calculateBuildTotal()" type="checkbox" value="Kathiyawadi Bajra Rotla (1 pc)"/>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Kathiyawadi Bajra Rotla (1 pc)</span>
+<span class="text-body-sm font-body-sm text-ink-muted">Hand-pressed millet flatbread with white butter</span>
+</div>
+</div>
+<span class="font-price-md text-price-md text-primary shrink-0">+£1.00</span>
+</label>
+</div>
+<!-- TAB 2: CURRIES & SABZI (hidden by default) -->
+<div class="category-panel hidden grid grid-cols-1 sm:grid-cols-2 gap-space-sm" id="tab-curries">
+<label class="p-3 rounded-xl bg-paper-subtle hover:bg-surface-container transition-colors cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-3">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-secondary" name="item_curry" onchange="calculateBuildTotal()" type="checkbox" value="Royal Shahi Paneer"/>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Royal Shahi Paneer</span>
+<span class="text-body-sm font-body-sm text-ink-muted">Cashew gravy, cardamom, paneer cubes</span>
+</div>
+</div>
+<span class="font-price-md text-price-md text-on-surface shrink-0">Included</span>
+</label>
+<label class="p-3 rounded-xl bg-paper-subtle hover:bg-surface-container transition-colors cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-3">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-secondary" name="item_curry" onchange="calculateBuildTotal()" type="checkbox" value="Bhindi Masala Sukhi"/>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Bhindi Masala Sukhi</span>
+<span class="text-body-sm font-body-sm text-ink-muted">Dry roasted okra with amchur &amp; cumin</span>
+</div>
+</div>
+<span class="font-price-md text-price-md text-on-surface shrink-0">Included</span>
+</label>
+<label class="p-3 rounded-xl bg-paper-subtle hover:bg-surface-container transition-colors cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 rounded text-primary focus:ring-secondary" name="item_curry" onchange="calculateBuildTotal()" type="checkbox" value="Surati Undhiyu"/>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Surati Undhiyu</span>
+<span class="text-body-sm font-body-sm text-ink-muted">Slow-cooked purple yam, baby eggplant, muthia</span>
+</div>
+</div>
+<span class="font-price-md text-price-md text-primary shrink-0">+£1.50</span>
+</label>
+<label class="p-3 rounded-xl bg-paper-subtle hover:bg-surface-container transition-colors cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 rounded text-primary focus:ring-secondary" name="item_curry" onchange="calculateBuildTotal()" type="checkbox" value="Amritsari Pindi Chole"/>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Amritsari Pindi Chole</span>
+<span class="text-body-sm font-body-sm text-ink-muted">Dark tea-steeped chickpeas with roasted anardana</span>
+</div>
+</div>
+<span class="font-price-md text-price-md text-primary shrink-0">+£0.75</span>
+</label>
+</div>
+<!-- TAB 3: DALS & RICE (hidden by default) -->
+<div class="category-panel hidden grid grid-cols-1 sm:grid-cols-2 gap-space-sm" id="tab-dals">
+<label class="p-3 rounded-xl bg-paper-subtle hover:bg-surface-container transition-colors cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-3">
+<input checked="" class="w-4 h-4 text-primary focus:ring-secondary" name="item_dal" onchange="calculateBuildTotal()" type="radio" value="Jeera Basmati + Dal Tadka"/>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Jeera Basmati + Dal Tadka</span>
+<span class="text-body-sm font-body-sm text-ink-muted">Garlic, cumin &amp; red chili clarified butter tadka</span>
+</div>
+</div>
+<span class="font-price-md text-price-md text-on-surface shrink-0">Included</span>
+</label>
+<label class="p-3 rounded-xl bg-paper-subtle hover:bg-surface-container transition-colors cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 text-primary focus:ring-secondary" name="item_dal" onchange="calculateBuildTotal()" type="radio" value="Gujarati Sweet &amp; Tangy Toor Dal"/>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Gujarati Sweet &amp; Tangy Dal</span>
+<span class="text-body-sm font-body-sm text-ink-muted">Cooked with jaggery, peanuts &amp; kokum</span>
+</div>
+</div>
+<span class="font-price-md text-price-md text-on-surface shrink-0">Free Swap</span>
+</label>
+<label class="p-3 rounded-xl bg-paper-subtle hover:bg-surface-container transition-colors cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 text-primary focus:ring-secondary" name="item_dal" onchange="calculateBuildTotal()" type="radio" value="Slow Cooked Dal Makhani"/>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Slow Cooked Dal Makhani</span>
+<span class="text-body-sm font-body-sm text-ink-muted">16-hour simmered black urad lentils &amp; cream</span>
+</div>
+</div>
+<span class="font-price-md text-price-md text-primary shrink-0">+£1.20</span>
+</label>
+<label class="p-3 rounded-xl bg-paper-subtle hover:bg-surface-container transition-colors cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 text-primary focus:ring-secondary" name="item_dal" onchange="calculateBuildTotal()" type="radio" value="Vaghareli Khichdi with Kadhi"/>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Vaghareli Khichdi &amp; Kadhi</span>
+<span class="text-body-sm font-body-sm text-ink-muted">Comfort moong lentil rice with spiced yogurt soup</span>
+</div>
+</div>
+<span class="font-price-md text-price-md text-primary shrink-0">+£0.80</span>
+</label>
+</div>
+<!-- TAB 4: EXTRAS & MITHAI (hidden by default) -->
+<div class="category-panel hidden grid grid-cols-1 sm:grid-cols-2 gap-space-sm" id="tab-extras">
+<label class="p-3 rounded-xl bg-paper-subtle hover:bg-surface-container transition-colors cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 rounded text-primary focus:ring-secondary" data-extra="1.80" name="item_extra" onchange="calculateBuildTotal()" type="checkbox" value="Gulab Jamun (2 pcs)"/>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Gulab Jamun (2 pcs)</span>
+<span class="text-body-sm font-body-sm text-ink-muted">Warm, soaked in rose cardamom syrup</span>
+</div>
+</div>
+<span class="font-price-md text-price-md text-primary shrink-0">+£1.80</span>
+</label>
+<label class="p-3 rounded-xl bg-paper-subtle hover:bg-surface-container transition-colors cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-3">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-secondary" data-extra="1.20" name="item_extra" onchange="calculateBuildTotal()" type="checkbox" value="Masala Chaas Bottle (300ml)"/>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Masala Chaas Bottle</span>
+<span class="text-body-sm font-body-sm text-ink-muted">Roasted jeera, fresh mint, black salt</span>
+</div>
+</div>
+<span class="font-price-md text-price-md text-primary shrink-0">+£1.20</span>
+</label>
+<label class="p-3 rounded-xl bg-paper-subtle hover:bg-surface-container transition-colors cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 rounded text-primary focus:ring-secondary" data-extra="2.00" name="item_extra" onchange="calculateBuildTotal()" type="checkbox" value="Artisan Veg Samosa (2 pcs)"/>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Artisan Punjabi Samosa (2 pcs)</span>
+<span class="text-body-sm font-body-sm text-ink-muted">Crisp pastry filled with spiced potatoes &amp; peas</span>
+</div>
+</div>
+<span class="font-price-md text-price-md text-primary shrink-0">+£2.00</span>
+</label>
+<label class="p-3 rounded-xl bg-paper-subtle hover:bg-surface-container transition-colors cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 rounded text-primary focus:ring-secondary" data-extra="1.00" name="item_extra" onchange="calculateBuildTotal()" type="checkbox" value="Fresh Boondi Raita (150g)"/>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Fresh Boondi Raita (150g)</span>
+<span class="text-body-sm font-body-sm text-ink-muted">Cool churned yogurt with crispy gram pearls</span>
+</div>
+</div>
+<span class="font-price-md text-price-md text-primary shrink-0">+£1.00</span>
+</label>
+</div>
+</div>
+<!-- Step 3: Spice Preference & Kitchen Notes -->
+<div class="bg-paper-card p-space-md md:p-space-lg rounded-2xl shadow-sm">
+<div class="flex items-center gap-3 mb-space-md">
+<span class="w-7 h-7 rounded-full bg-primary text-on-primary font-bold flex items-center justify-center text-label-md font-label-md">3</span>
+<h3 class="font-subheading text-subheading text-on-surface">Spice Level &amp; Dietary Notes</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-2">Spice Profile</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="spice-btn py-2 px-3 rounded-lg text-label-md font-label-md bg-paper-subtle text-ink-muted hover:bg-surface-container transition-colors" onclick="setSpiceLevel('Mild', this)" type="button">
+                    Mild
+                  </button>
+<button class="spice-btn py-2 px-3 rounded-lg text-label-md font-label-md bg-primary text-on-primary shadow-xs" onclick="setSpiceLevel('Medium (Authentic)', this)" type="button">
+                    Medium
+                  </button>
+<button class="spice-btn py-2 px-3 rounded-lg text-label-md font-label-md bg-paper-subtle text-ink-muted hover:bg-surface-container transition-colors" onclick="setSpiceLevel('Desi Spicy', this)" type="button">
+                    Desi Spicy
+                  </button>
+</div>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-2">Dietary Request</label>
+<div class="flex items-center gap-3 pt-1">
+<label class="flex items-center gap-2 cursor-pointer text-body-sm font-body-sm text-on-surface">
+<input class="w-4 h-4 rounded text-pure-veg-green focus:ring-pure-veg-green" name="jain_prep" type="checkbox"/>
+<span>Jain (No Onion / Garlic)</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer text-body-sm font-body-sm text-on-surface">
+<input class="w-4 h-4 rounded text-pure-veg-green focus:ring-pure-veg-green" name="less_oil" type="checkbox"/>
+<span>Low Oil / Ghee</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Sticky Live Order Summary & Real-time Calculator -->
+<div class="lg:col-span-4 sticky top-24">
+<div class="bg-paper-card rounded-2xl p-space-md md:p-space-lg shadow-lg">
+<div class="flex items-center justify-between pb-space-sm border-b border-border-warm/80">
+<h3 class="font-subheading text-subheading text-on-surface">Your Tiffin Box</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-label-md font-label-md" id="selected-tier-badge">
+                Classic Tiffin
+              </span>
+</div>
+<!-- Selected Breakdown List -->
+<div class="py-space-md space-y-2 text-body-sm font-body-sm text-ink-muted" id="summary-items-list">
+<div class="flex justify-between text-on-surface">
+<span>Base Tier (Classic)</span>
+<span class="font-semibold" id="summary-base-price">£8.99</span>
+</div>
+<div class="flex justify-between">
+<span>• Soft Wheat Phulkas (4 pcs)</span>
+<span>Included</span>
+</div>
+<div class="flex justify-between">
+<span>• Royal Shahi Paneer</span>
+<span>Included</span>
+</div>
+<div class="flex justify-between">
+<span>• Bhindi Masala Sukhi</span>
+<span>Included</span>
+</div>
+<div class="flex justify-between">
+<span>• Dal Tadka &amp; Jeera Rice</span>
+<span>Included</span>
+</div>
+<div class="flex justify-between text-on-surface">
+<span>• Masala Chaas Bottle</span>
+<span class="font-semibold">+£1.20</span>
+</div>
+</div>
+<!-- Fulfillment Method Toggle -->
+<div class="p-1 rounded-xl bg-paper-subtle flex items-center justify-between mb-space-md text-label-md font-label-md">
+<button class="fulfillment-btn flex-1 py-1.5 rounded-lg bg-paper-card text-on-surface shadow-xs text-center transition-all" onclick="setFulfillment('pickup', this)" type="button">
+                Pickup (Free)
+              </button>
+<button class="fulfillment-btn flex-1 py-1.5 rounded-lg text-ink-muted hover:text-on-surface text-center transition-all" onclick="setFulfillment('delivery', this)" type="button">
+                Delivery (£1.50)
+              </button>
+</div>
+<!-- Subtotal & Add To Basket -->
+<div class="pt-space-sm border-t border-border-warm/80 space-y-2">
+<div class="flex items-center justify-between text-body-sm font-body-sm text-ink-muted">
+<span>Estimated Prep Time</span>
+<span class="font-semibold text-pure-veg-green">15-20 Mins</span>
+</div>
+<div class="flex items-baseline justify-between text-on-surface">
+<span class="font-subheading text-subheading">Total Subtotal</span>
+<span class="font-price-lg text-price-lg text-primary" id="live-total-price">£10.19</span>
+</div>
+<button class="w-full py-3.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg shadow-md hover:bg-primary-container hover:shadow-lg transition-all flex items-center justify-center gap-2 mt-space-sm active:translate-y-0.5" onclick="confirmTiffinOrder()" type="button">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>Add Customized Tiffin to Basket</span>
+</button>
+<div class="pt-2 text-center">
+<span class="text-[11px] text-ink-muted">Zero artificial additives. Freshly sealed warm delivery.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Pickup & Postcode Delivery Zone Selector -->
+<section class="w-full py-8 md:py-10 bg-paper-base" id="contact-and-pickup">
+<div id="pickup-delivery"></div>
+<div class="max-w-7xl mx-auto px-margin md:px-margin-desktop">
+<div class="bg-paper-card rounded-2xl shadow-md p-space-md md:p-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-center">
+<!-- Left: Store Pickup Info -->
+<div class="lg:col-span-6 space-y-space-md pr-0 lg:pr-space-md border-b lg:border-b-0 lg:border-r border-border-warm/80 pb-space-lg lg:pb-0">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper-subtle text-pure-veg-green text-label-md font-label-md font-bold">
+<span class="material-symbols-outlined text-[16px]">storefront</span>
+<span>Fastest &amp; Free: Store Pickup</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Collect Fresh in 20 Minutes</h3>
+<p class="font-body-md text-body-md text-ink-muted">
+              Skip wait times. Order online and pick up your hot, insulated tiffin right from our production kitchen.
+            </p>
+<div class="p-3.5 rounded-xl bg-paper-subtle space-y-2 text-body-sm font-body-sm">
+<div class="flex items-center gap-2 text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[18px] text-primary">pin_drop</span>
+<span>48 Alfred Knight Way, Park Central, Birmingham, B15 2BH</span>
+</div>
+<div class="flex items-center gap-2 text-ink-muted">
+<span class="material-symbols-outlined text-[18px] text-secondary">schedule</span>
+<span>Lunch: 11:30–14:30 | Dinner: 18:00–21:00 (Mon–Sun)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<select class="px-3 py-2.5 rounded-lg bg-paper-card border border-border-warm text-body-sm font-body-sm text-on-surface focus:outline-none">
+<option>Pickup Today: 12:00 PM - 12:30 PM</option>
+<option>Pickup Today: 12:30 PM - 13:00 PM</option>
+<option>Pickup Today: 13:00 PM - 13:30 PM</option>
+<option>Dinner Today: 18:30 PM - 19:00 PM</option>
+</select>
+<button class="px-4 py-2.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors" type="button">
+                Reserve Slot
+              </button>
+</div>
+</div>
+<!-- Right: Birmingham Delivery Postcode Checker -->
+<div class="lg:col-span-6 space-y-space-md pl-0 lg:pl-space-md">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper-subtle text-secondary text-label-md font-label-md font-bold">
+<span class="material-symbols-outlined text-[16px]">moped</span>
+<span>Birmingham Delivery Zones</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Delivered Warm to Your Door</h3>
+<p class="font-body-md text-body-md text-ink-muted">
+              We deliver twice daily to major Birmingham residential and student hubs. Check your postcode below:
+            </p>
+<!-- Interactive Postcode Field -->
+<div class="flex items-center gap-2">
+<div class="relative flex-1">
+<input class="w-full px-4 py-3 rounded-xl bg-paper-base border border-border-warm focus:border-secondary focus:outline-none text-body-md font-body-md uppercase text-on-surface" id="postcode-input" placeholder="e.g. B15 2BH or B1" type="text" value="B15 2BH"/>
+</div>
+<button class="px-space-md py-3 rounded-xl bg-primary text-on-primary font-label-md text-label-md shadow-sm hover:bg-primary-container transition-colors shrink-0" onclick="checkDeliveryZone()" type="button">
+                Check Delivery
+              </button>
+</div>
+<!-- Postcode Result Box -->
+<div class="p-3.5 rounded-xl bg-pure-veg-green/10 text-pure-veg-green text-body-sm font-body-sm flex items-center gap-2" id="postcode-result">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span><strong>Eligible:</strong> Zone 1 Delivery available (£1.50 fee). Free for weekly subscribers.</span>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-[12px] text-ink-muted">
+<span class="font-semibold text-on-surface">Direct Delivery Sectors:</span>
+<span class="px-2 py-0.5 rounded bg-paper-subtle">B1 (City Centre)</span>
+<span class="px-2 py-0.5 rounded bg-paper-subtle">B2 (New St)</span>
+<span class="px-2 py-0.5 rounded bg-paper-subtle">B15 (Edgbaston)</span>
+<span class="px-2 py-0.5 rounded bg-paper-subtle">B16 (Ladywood)</span>
+<span class="px-2 py-0.5 rounded bg-paper-subtle">B17 (Harborne)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Weekly Subscription Plans (Sub & Save) -->
+<section class="w-full py-8 md:py-10 bg-surface-container-low" id="weekly-plans">
+<div id="weekly-tiffin"></div>
+<div class="max-w-7xl mx-auto px-margin md:px-margin-desktop">
+<div class="text-center max-w-3xl mx-auto mb-space-lg">
+<span class="text-label-md font-label-md text-primary uppercase tracking-widest font-semibold">Hassle-Free Daily Nourishment</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Weekly Tiffin Subscriptions</h2>
+<p class="font-body-md text-body-md text-ink-muted mt-2">
+          Save up to 20% compared to daily individual ordering. Enjoy free delivery across Park Central &amp; Birmingham Edgbaston with zero dishwashing hassles.
+        </p>
+</div>
+<!-- Subscription Cards (3 Options) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-desktop mb-space-xl">
+<!-- Plan 1: Weekly Lunch -->
+<div class="bg-paper-card rounded-2xl p-space-md shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-ink-muted">MONDAY – FRIDAY</span>
+<span class="px-2 py-0.5 rounded bg-paper-subtle text-primary font-bold text-label-md font-label-md">SAVE 15%</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Weekly Lunch Plan</h3>
+<div class="my-space-sm">
+<span class="font-price-lg text-price-lg text-primary">£34.95</span>
+<span class="text-ink-muted text-body-sm font-body-sm">/ 5 Meals (£6.99/meal)</span>
+</div>
+<p class="text-body-sm font-body-sm text-ink-muted mb-space-md">
+            Delivered hot between 11:45 and 13:00 to your office or flat. Perfect for working professionals in Central Birmingham.
+          </p>
+<ul class="space-y-2 text-body-sm font-body-sm text-on-surface mb-space-md">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-pure-veg-green">check</span>
+<span>5x Complete Classic Tiffins</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-pure-veg-green">check</span>
+<span>Daily rotating menu variety</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-pure-veg-green">check</span>
+<span>Pause or skip days with 12h notice</span>
+</li>
+</ul>
+<button class="w-full mt-auto py-2.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors" type="button">
+            Subscribe Lunch (£34.95)
+          </button>
+</div>
+<!-- Plan 2: Weekly Dinner (Featured) -->
+<div class="bg-paper-card rounded-2xl p-space-md shadow-lg flex flex-col relative transform md:-translate-y-2">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-on-primary text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-xs">
+            Student &amp; Family Favorite
+          </div>
+<div class="flex items-center justify-between mb-2 mt-1">
+<span class="font-label-md text-label-md text-ink-muted">MONDAY – FRIDAY</span>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-bold text-label-md font-label-md">SAVE 20%</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Weekly Dinner Plan</h3>
+<div class="my-space-sm">
+<span class="font-price-lg text-price-lg text-primary">£37.50</span>
+<span class="text-ink-muted text-body-sm font-body-sm">/ 5 Meals (£7.50/meal)</span>
+</div>
+<p class="text-body-sm font-body-sm text-ink-muted mb-space-md">
+            Steaming homestyle dinner delivered between 18:30 and 19:45. Never cook after a long day again.
+          </p>
+<ul class="space-y-2 text-body-sm font-body-sm text-on-surface mb-space-md">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-pure-veg-green">check</span>
+<span>5x Hearty Evening Tiffin Dinners</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-pure-veg-green">check</span>
+<span>Includes dessert or sweet on Fridays</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-pure-veg-green">check</span>
+<span>Free Delivery in B1, B15, B16</span>
+</li>
+</ul>
+<button class="w-full mt-auto py-3 rounded-lg bg-primary text-on-primary font-label-md text-label-md shadow-sm hover:bg-primary-container transition-colors" type="button">
+            Subscribe Dinner (£37.50)
+          </button>
+</div>
+<!-- Plan 3: Complete 7-Day All-Inclusive Plan -->
+<div class="bg-paper-card rounded-2xl p-space-md shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-ink-muted">7 DAYS (MON – SUN)</span>
+<span class="px-2 py-0.5 rounded bg-paper-subtle text-secondary font-bold text-label-md font-label-md">VIP CARE</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Complete 7-Day Care</h3>
+<div class="my-space-sm">
+<span class="font-price-lg text-price-lg text-primary">£49.99</span>
+<span class="text-ink-muted text-body-sm font-body-sm">/ 7 Dinners</span>
+</div>
+<p class="text-body-sm font-body-sm text-ink-muted mb-space-md">
+            Uninterrupted seven days of wholesome care. Includes special weekend culinary feasts (Puri Bhaji, Undhiyu &amp; Biryani).
+          </p>
+<ul class="space-y-2 text-body-sm font-body-sm text-on-surface mb-space-md">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-pure-veg-green">check</span>
+<span>7 Daily Homestyle Feasts</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-pure-veg-green">check</span>
+<span>Saturday &amp; Sunday Royal Weekend Special</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-pure-veg-green">check</span>
+<span>Dedicated WhatsApp Concierge</span>
+</li>
+</ul>
+<button class="w-full mt-auto py-2.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors" type="button">
+            Subscribe 7-Day (£49.99)
+          </button>
+</div>
+</div>
+<!-- Monday-to-Friday Rotating Menu Calendar Preview -->
+<div class="bg-paper-card rounded-2xl p-space-md md:p-space-lg shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between mb-space-md gap-2">
+<div>
+<h4 class="font-subheading text-subheading text-on-surface">This Week's Rotating Menu Schedule</h4>
+<span class="text-body-sm font-body-sm text-ink-muted">Cooked fresh daily — menu changes every Monday</span>
+</div>
+<span class="text-label-md font-label-md text-pure-veg-green font-semibold bg-paper-subtle px-3 py-1 rounded-full">
+            Week 14 Active
+          </span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-sm text-body-sm font-body-sm">
+<!-- Monday -->
+<div class="p-3 rounded-xl bg-paper-subtle">
+<span class="font-bold text-label-md font-label-md text-primary block mb-1">MONDAY</span>
+<p class="font-semibold text-on-surface">Paneer Butter Masala</p>
+<p class="text-ink-muted">Jeera Aloo • Dal Tadka • 4 Phulkas • Steamed Rice</p>
+</div>
+<!-- Tuesday -->
+<div class="p-3 rounded-xl bg-paper-subtle">
+<span class="font-bold text-label-md font-label-md text-secondary block mb-1">TUESDAY</span>
+<p class="font-semibold text-on-surface">Surati Sev Tameta</p>
+<p class="text-ink-muted">Bhindi Masala • Gujarati Toor Dal • 4 Rotis • Rice</p>
+</div>
+<!-- Wednesday -->
+<div class="p-3 rounded-xl bg-paper-subtle">
+<span class="font-bold text-label-md font-label-md text-primary block mb-1">WEDNESDAY</span>
+<p class="font-semibold text-on-surface">Amritsari Chole</p>
+<p class="text-ink-muted">Aloo Gobi Matar • Dal Fry • 4 Phulkas • Jeera Rice</p>
+</div>
+<!-- Thursday -->
+<div class="p-3 rounded-xl bg-paper-subtle">
+<span class="font-bold text-label-md font-label-md text-secondary block mb-1">THURSDAY</span>
+<p class="font-semibold text-on-surface">Kathiyawadi Ringan Olo</p>
+<p class="text-ink-muted">Smoked Eggplant Bharta • Kadhi Khichdi • 2 Bajra Rotla</p>
+</div>
+<!-- Friday -->
+<div class="p-3 rounded-xl bg-primary-container/10">
+<span class="font-bold text-label-md font-label-md text-primary block mb-1">FRIDAY FEAST</span>
+<p class="font-semibold text-on-surface">Dal Makhani &amp; Paneer</p>
+<p class="text-ink-muted">Surati Undhiyu • 4 Ghee Phulkas • Pulao + Gulab Jamun</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Inline Interactive Script for 3D Camera Controls, Tier Switching, and Live Subtotal -->
+<script>
+  let currentTierPrice = 8.99;
+  let currentTierName = "Classic";
+  let fulfillmentCost = 0.00;
+
+  // Toggle mobile navigation menu
+  function toggleMobileNav() {
+    const menu = document.getElementById('mobile-nav-menu');
+    if (menu) menu.classList.toggle('hidden');
+  }
+
+  // Interactive hero dish spotlight selection
+  const heroDishes = [
+    {
+      icon: '🫓',
+      title: 'Hand-Rolled Fresh Phulkas & Salad',
+      desc: 'Made fresh on tawa with pure desi ghee. Served with crisp cucumber, tomato, green chili & mango pickle.'
+    },
+    {
+      icon: '🍛',
+      title: 'Creamy Shahi Paneer & Bhindi Masala',
+      desc: 'Tender cottage cheese in rich tomato-cashew makhani gravy alongside slow-roasted crispy okra masala.'
+    },
+    {
+      icon: '🍚',
+      title: 'Slow-Simmered Dal Tadka & Jeera Basmati',
+      desc: 'Yellow lentils tempered with fried cumin, whole red chilies & garlic, paired with aged Basmati rice.'
+    }
+  ];
+
+  function selectHeroDish(idx) {
+    for (let i = 0; i < 3; i++) {
+      const card = document.getElementById('hero-dish-card-' + i);
+      if (card) {
+        if (i === idx) {
+          card.classList.add('active', 'border-2', 'border-primary');
+          card.classList.remove('border-border-warm/60');
+        } else {
+          card.classList.remove('active', 'border-2', 'border-primary');
+          card.classList.add('border-border-warm/60');
+        }
+      }
+    }
+    const spotlight = document.getElementById('hero-spotlight-desc');
+    if (spotlight && heroDishes[idx]) {
+      spotlight.innerHTML = `
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">${heroDishes[idx].icon}</span>
+          <div>
+            <span class="font-bold text-xs text-primary uppercase tracking-wide">${heroDishes[idx].title}</span>
+            <p class="text-xs text-on-surface font-medium mt-0.5">${heroDishes[idx].desc}</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-bold text-pure-veg-green bg-green-50 px-2.5 py-1 rounded-full border border-green-200 shrink-0">100% Shuddh Veg</span>
+      `;
+    }
+  }
+
+  // Quick Add Classic Tiffin from Hero
+  
+  
+  // Categories Continuous Auto-Slider & Interactive Controls
+  let autoSlidePaused = false;
+  let autoSlideResumeTimer = null;
+  const autoSlideSpeed = 0.8; // Smooth cinematic velocity (px per frame)
+
+  function slideCategories(dir) {
+    const track = document.getElementById('categories-slider-track');
+    if (!track) return;
+    autoSlidePaused = true;
+    clearTimeout(autoSlideResumeTimer);
+    track.scrollBy({ left: dir * 296, behavior: 'smooth' });
+    autoSlideResumeTimer = setTimeout(() => {
+      autoSlidePaused = false;
+    }, 3000);
+  }
+
+  (function initCategoriesContinuousAutoSlider() {
+    function start() {
+      const track = document.getElementById('categories-slider-track');
+      if (!track) return;
+
+      // 1. Continuous smooth animation loop using requestAnimationFrame
+      function continuousLoop() {
+        if (!autoSlidePaused) {
+          track.scrollLeft += autoSlideSpeed;
+          // When half of the duplicated cards have passed, reset seamlessly to 0
+          const halfWidth = track.scrollWidth / 2;
+          if (track.scrollLeft >= halfWidth) {
+            track.scrollLeft -= halfWidth;
+          }
+        }
+        requestAnimationFrame(continuousLoop);
+      }
+      requestAnimationFrame(continuousLoop);
+
+      // 2. Pause on hover so users can easily read, click, and interact
+      track.addEventListener('mouseenter', () => {
+        autoSlidePaused = true;
+      });
+      track.addEventListener('mouseleave', () => {
+        if (!isDown) autoSlidePaused = false;
+      });
+
+      // 3. Touch support (mobile / tablets)
+      track.addEventListener('touchstart', () => {
+        autoSlidePaused = true;
+        clearTimeout(autoSlideResumeTimer);
+      }, { passive: true });
+      track.addEventListener('touchend', () => {
+        autoSlideResumeTimer = setTimeout(() => {
+          autoSlidePaused = false;
+        }, 2000);
+      }, { passive: true });
+
+      // 4. Mouse drag-to-scroll support
+      let isDown = false;
+      let startX = 0;
+      let scrollLeft = 0;
+      let hasDragged = false;
+
+      track.addEventListener('mousedown', (e) => {
+        isDown = true;
+        hasDragged = false;
+        autoSlidePaused = true;
+        clearTimeout(autoSlideResumeTimer);
+        startX = e.pageX - track.offsetLeft;
+        scrollLeft = track.scrollLeft;
+        track.style.cursor = 'grabbing';
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDown) {
+          isDown = false;
+          if (track) track.style.cursor = 'grab';
+          autoSlideResumeTimer = setTimeout(() => {
+            autoSlidePaused = false;
+          }, 2000);
+        }
+      });
+
+      track.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        const x = e.pageX - track.offsetLeft;
+        const walk = (x - startX) * 1.5;
+        if (Math.abs(walk) > 4) {
+          hasDragged = true;
+          track.scrollLeft = scrollLeft - walk;
+        }
+      });
+
+      track.addEventListener('click', (e) => {
+        if (hasDragged) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', start);
+    } else {
+      start();
+    }
+  })();
+
+  // Framer Motion Interactive Floating Cards & 3D Tilt Physics
+  (function initFramerMotionCards() {
+    function init() {
+      // 1. Scroll Reveal with IntersectionObserver
+      const reveals = document.querySelectorAll('.framer-reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(el => observer.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add('in-view'));
+      }
+
+      // 2. Interactive 3D Spring Tilt & Spotlight on Mouse Move
+      const cardWrappers = document.querySelectorAll('.framer-card-wrapper');
+      cardWrappers.forEach((wrapper) => {
+        const card = wrapper.querySelector('.framer-floating-card');
+        if (!card) return;
+
+        wrapper.addEventListener('mousemove', (e) => {
+          const rect = wrapper.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          // Set custom spotlight coordinates
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+
+          // Calculate spring tilt (-5deg to +5deg)
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -5;
+          const rotateY = ((x - centerX) / centerX) * 5;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-10px) scale3d(1.02, 1.02, 1.02)`;
+        });
+
+        wrapper.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+          card.style.removeProperty('--mouse-x');
+          card.style.removeProperty('--mouse-y');
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+
+  // ============================================
+  // Real Custom Interactive Dropdown System
+  // ============================================
+  function toggleQuickDropdown(type) {
+    const types = ['mode', 'slot', 'plan'];
+    types.forEach(t => {
+      const menu = document.getElementById('menu-' + t);
+      const arrow = document.getElementById('arrow-' + t);
+      const btn = document.getElementById('dropdown-btn-' + t);
+      if (t === type) {
+        if (menu) {
+          const isHidden = menu.classList.contains('hidden');
+          if (isHidden) {
+            menu.classList.remove('hidden');
+            if (arrow) arrow.classList.add('rotate-180');
+            if (btn) btn.setAttribute('aria-expanded', 'true');
+          } else {
+            menu.classList.add('hidden');
+            if (arrow) arrow.classList.remove('rotate-180');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          }
+        }
+      } else {
+        if (menu) menu.classList.add('hidden');
+        if (arrow) arrow.classList.remove('rotate-180');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  function closeAllQuickDropdowns() {
+    ['mode', 'slot', 'plan'].forEach(t => {
+      const menu = document.getElementById('menu-' + t);
+      const arrow = document.getElementById('arrow-' + t);
+      const btn = document.getElementById('dropdown-btn-' + t);
+      if (menu) menu.classList.add('hidden');
+      if (arrow) arrow.classList.remove('rotate-180');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function selectQuickOption(type, value, title, badge) {
+    // 1. Update the hidden input
+    let targetInputId = 'quick-order-mode';
+    if (type === 'slot') targetInputId = 'quick-meal-slot';
+    if (type === 'plan') targetInputId = 'quick-tiffin-plan';
+    const input = document.getElementById(targetInputId);
+    if (input) input.value = value;
+
+    // 2. Update visible labels in bar
+    const titleEl = document.getElementById('label-' + type + '-title');
+    const badgeEl = document.getElementById('label-' + type + '-badge');
+    if (titleEl) titleEl.textContent = title;
+    if (badgeEl) badgeEl.textContent = badge;
+
+    // 3. Highlight selected option with active styling and checkmark
+    const options = document.querySelectorAll('.quick-opt-' + type);
+    options.forEach(opt => {
+      const isSelected = opt.getAttribute('data-value') === value;
+      const check = opt.querySelector('.opt-check');
+      if (isSelected) {
+        opt.classList.add('bg-primary/5', 'border-primary/20');
+        opt.classList.remove('border-transparent');
+        if (check) check.classList.remove('hidden');
+      } else {
+        opt.classList.remove('bg-primary/5', 'border-primary/20');
+        opt.classList.add('border-transparent');
+        if (check) check.classList.add('hidden');
+      }
+    });
+
+    // 4. Close dropdown smoothly
+    closeAllQuickDropdowns();
+  }
+
+  // Dismiss dropdowns on outside click or Escape
+  document.addEventListener('click', function(e) {
+    const bar = document.getElementById('quick-order-bar-container');
+    if (bar && !bar.contains(e.target)) {
+      closeAllQuickDropdowns();
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeAllQuickDropdowns();
+    }
+  });
+
+  // BharatBN Quick-Order and Tag Handlers
+  function setQuickTiffin(type) {
+    if (type === 'classic') {
+      selectQuickOption('plan', 'classic', 'Classic 3-Tier Dabba', '£8.99');
+      handleQuickOrderBar();
+    } else if (type === 'essential') {
+      selectQuickOption('plan', 'essential', 'Essential 2-Tier Lunch', '£6.99');
+      handleQuickOrderBar();
+    } else if (type === 'jain') {
+      selectQuickOption('plan', 'jain', '100% Shuddh Jain Tiffin', '£8.99');
+      handleQuickOrderBar();
+    } else if (type === 'weekly') {
+      const sec = document.getElementById('weekly-plans');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    } else if (type === 'pickup') {
+      selectQuickOption('mode', 'pickup', 'Store Pickup', 'Free • 20m');
+      const sec = document.getElementById('contact-and-pickup');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  function handleQuickOrderBar() {
+    const modeEl = document.getElementById('quick-order-mode');
+    const slotEl = document.getElementById('quick-meal-slot');
+    const planEl = document.getElementById('quick-tiffin-plan');
+
+    const mode = modeEl ? modeEl.value : 'pickup';
+    const slot = slotEl ? slotEl.value : 'lunch';
+    const plan = planEl ? planEl.value : 'classic';
+
+    if (plan === 'custom') {
+      const buildSection = document.getElementById('build-tiffin');
+      if (buildSection) buildSection.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    let itemName = 'Classic 3-Tier Tiffin Feast';
+    let itemPrice = 8.99;
+    let itemDetails = '4x Phulkas, Shahi Paneer, Bhindi Masala, Dal Tadka & Jeera Rice';
+
+    if (plan === 'essential') {
+      itemName = 'Essential 2-Tier Tiffin';
+      itemPrice = 6.99;
+      itemDetails = '3x Phulkas, Seasonal Aloo Gobi Matar, Dal Tadka & Steamed Rice';
+    } else if (plan === 'royal') {
+      itemName = 'Royal Maharaja Feast';
+      itemPrice = 11.99;
+      itemDetails = '2x Thepla, 2x Ghee Roti, Paneer Butter Masala, Surati Undhiyu, Saffron Pulao, Gulab Jamun';
+    } else if (plan === 'jain') {
+      itemName = '100% Shuddh Jain Tiffin';
+      itemPrice = 8.99;
+      itemDetails = 'Strictly No Onion/Garlic • 4x Phulkas, Jain Paneer Sabzi, Jain Yellow Dal & Jeera Rice';
+    }
+
+    const slotLabel = slot === 'lunch' ? 'Lunch (11:30–14:30)' : 'Dinner (18:00–21:00)';
+    const modeLabel = mode === 'pickup' ? 'Park Central Pickup (Free)' : 'Doorstep Delivery (£1.50)';
+
+    // Update fulfillment cost in cartState
+    cartState.orderType = mode;
+    cartState.deliveryFee = mode === 'delivery' ? 1.50 : 0.00;
+
+    cartState.items.push({
+      id: 'quick-' + Date.now(),
+      name: itemName,
+      price: itemPrice,
+      qty: 1,
+      details: `${itemDetails} • ${slotLabel} • ${modeLabel}`
+    });
+
+    updateCartUI();
+    openCartDrawer();
+  }
+
+  function addQuickTiffinToCart() {
+    cartState.items.push({
+      name: 'Classic 3-Tier Tiffin Feast',
+      price: 8.99,
+      qty: 1,
+      details: '4x Phulkas, Shahi Paneer, Bhindi Masala, Dal Tadka & Jeera Rice'
+    });
+    updateCartUI();
+    openCartDrawer();
+  }
+  // Pre-select tiffin from Card buttons into Configurator
+  function selectTiffinForBuilder(tierName, priceStr) {
+    const radio = document.querySelector(`input[name="tiffin_tier"][value="${tierName}"]`);
+    if (radio) {
+      radio.checked = true;
+      updateTierSelection(radio);
+    }
+    const buildSection = document.getElementById('build-tiffin');
+    if (buildSection) {
+      buildSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  // Update selected base tier
+  function updateTierSelection(radioInput) {
+    currentTierPrice = parseFloat(radioInput.getAttribute('data-price')) || 8.99;
+    currentTierName = radioInput.value;
+    
+    const badge = document.getElementById('selected-tier-badge');
+    const baseDisplay = document.getElementById('summary-base-price');
+    if (badge) badge.textContent = `${currentTierName} Tiffin`;
+    if (baseDisplay) baseDisplay.textContent = `£${currentTierPrice.toFixed(2)}`;
+
+    calculateBuildTotal();
+  }
+
+  // Category Tab Switcher
+  function switchCategoryTab(categoryName, tabButton) {
+    // Hide all category panels
+    const panels = document.querySelectorAll('.category-panel');
+    panels.forEach(p => p.classList.add('hidden'));
+
+    // Show target
+    const target = document.getElementById(`tab-${categoryName}`);
+    if (target) {
+      target.classList.remove('hidden');
+    }
+
+    // Toggle button active styles
+    const tabs = document.querySelectorAll('.category-tab');
+    tabs.forEach(t => {
+      t.classList.remove('bg-primary', 'text-on-primary', 'shadow-xs');
+      t.classList.add('bg-paper-subtle', 'text-ink-muted');
+    });
+
+    if (tabButton) {
+      tabButton.classList.remove('bg-paper-subtle', 'text-ink-muted');
+      tabButton.classList.add('bg-primary', 'text-on-primary', 'shadow-xs');
+    }
+  }
+
+  // Spice level selector
+  function setSpiceLevel(level, btn) {
+    const spiceBtns = document.querySelectorAll('.spice-btn');
+    spiceBtns.forEach(b => {
+      b.classList.remove('bg-primary', 'text-on-primary', 'shadow-xs');
+      b.classList.add('bg-paper-subtle', 'text-ink-muted');
+    });
+    btn.classList.remove('bg-paper-subtle', 'text-ink-muted');
+    btn.classList.add('bg-primary', 'text-on-primary', 'shadow-xs');
+  }
+
+  // Fulfillment selector
+  function setFulfillment(type, btn) {
+    const fulfillmentBtns = document.querySelectorAll('.fulfillment-btn');
+    fulfillmentBtns.forEach(b => {
+      b.classList.remove('bg-paper-card', 'text-on-surface', 'shadow-xs');
+      b.classList.add('text-ink-muted');
+    });
+    btn.classList.remove('text-ink-muted');
+    btn.classList.add('bg-paper-card', 'text-on-surface', 'shadow-xs');
+
+    fulfillmentCost = type === 'delivery' ? 1.50 : 0.00;
+    calculateBuildTotal();
+  }
+
+  // Calculate live subtotal
+  function calculateBuildTotal() {
+    let total = currentTierPrice;
+
+    // Check extras
+    const extras = document.querySelectorAll('input[name="item_extra"]:checked');
+    extras.forEach(extra => {
+      const addPrice = parseFloat(extra.getAttribute('data-extra')) || 0;
+      total += addPrice;
+    });
+
+    // Check premium breads or curries additions
+    const thepla = document.querySelector('input[value="Gujarati Methi Thepla (3 pcs)"]');
+    if (thepla && thepla.checked) total += 0.75;
+
+    const rotla = document.querySelector('input[value="Kathiyawadi Bajra Rotla (1 pc)"]');
+    if (rotla && rotla.checked) total += 1.00;
+
+    const undhiyu = document.querySelector('input[value="Surati Undhiyu"]');
+    if (undhiyu && undhiyu.checked) total += 1.50;
+
+    const makhani = document.querySelector('input[value="Slow Cooked Dal Makhani"]');
+    if (makhani && makhani.checked) total += 1.20;
+
+    total += fulfillmentCost;
+
+    const liveTotalEl = document.getElementById('live-total-price');
+    if (liveTotalEl) {
+      liveTotalEl.textContent = `£${total.toFixed(2)}`;
+    }
+  }
+
+  // Postcode zone lookup mock
+  function checkDeliveryZone() {
+    const input = document.getElementById('postcode-input');
+    const resultBox = document.getElementById('postcode-result');
+    if (!input || !resultBox) return;
+
+    const val = input.value.trim().toUpperCase();
+    if (val.startsWith('B15') || val.startsWith('B16') || val.startsWith('B1') || val.startsWith('B2') || val.startsWith('B17')) {
+      resultBox.className = "p-3.5 rounded-xl bg-pure-veg-green/10 text-pure-veg-green text-body-sm font-body-sm flex items-center gap-2";
+      resultBox.innerHTML = `<span class="material-symbols-outlined text-[18px]">verified</span><span><strong>Direct Delivery Available:</strong> Slot open for ${val} today. Estimated arrival 30-40 mins.</span>`;
+    } else {
+      resultBox.className = "p-3.5 rounded-xl bg-hygiene-gold/10 text-hygiene-gold text-body-sm font-body-sm flex items-center gap-2";
+      resultBox.innerHTML = `<span class="material-symbols-outlined text-[18px]">info</span><span>Delivery to ${val || 'this zone'} requires £20 min order or Store Pickup at Park Central.</span>`;
+    }
+  }
+
+  // Cart and Order Drawer State
+  const cartState = {
+    items: [],
+    orderType: "pickup",
+    deliveryFee: 0.00
+  };
+
+  function updateCartUI() {
+    const count = cartState.items.reduce((acc, item) => acc + item.qty, 0);
+    const subtotal = cartState.items.reduce((acc, item) => acc + (item.price * item.qty), 0);
+    const total = subtotal + cartState.deliveryFee;
+
+    const basketBtnText = document.querySelector('header button:has(span[class*="material-symbols-outlined"])') || document.querySelector('header button.bg-primary-container');
+    if (basketBtnText) {
+      basketBtnText.textContent = `Basket (£${total.toFixed(2)} • ${count} items)`;
+    }
+
+    const cartCountEl = document.getElementById('cart-drawer-count');
+    if (cartCountEl) cartCountEl.textContent = `${count} items`;
+
+    const itemsContainer = document.getElementById('cart-drawer-items');
+    if (itemsContainer) {
+      if (cartState.items.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="py-12 text-center text-ink-muted">
+            <span class="material-symbols-outlined text-[48px] text-border-warm mb-2 block">shopping_basket</span>
+            <p class="font-semibold text-on-surface">Your basket is empty</p>
+            <p class="text-xs mt-1">Configure a tiffin box or choose from our menu.</p>
+          </div>
+        `;
+      } else {
+        itemsContainer.innerHTML = cartState.items.map((item, idx) => `
+          <div class="p-3.5 rounded-xl bg-paper-subtle border border-border-warm/60 flex items-center justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <h5 class="font-semibold text-on-surface text-sm truncate">${item.name}</h5>
+              <p class="text-xs text-ink-muted truncate">${item.details || ""}</p>
+              <span class="text-xs font-bold text-primary mt-0.5 block">£${(item.price * item.qty).toFixed(2)}</span>
+            </div>
+            <div class="flex items-center gap-2 bg-paper-card border border-border-warm rounded-lg px-2 py-1 shrink-0">
+              <button class="w-5 h-5 flex items-center justify-center font-bold text-ink-muted hover:text-on-surface" onclick="modifyCartQty(${idx}, -1)">-</button>
+              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+              <button class="w-5 h-5 flex items-center justify-center font-bold text-ink-muted hover:text-on-surface" onclick="modifyCartQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    const subtotalEl = document.getElementById('cart-drawer-subtotal');
+    if (subtotalEl) subtotalEl.textContent = `£${subtotal.toFixed(2)}`;
+
+    const deliveryEl = document.getElementById('cart-drawer-delivery');
+    if (deliveryEl) deliveryEl.textContent = cartState.orderType === 'pickup' ? 'FREE (Store Pickup)' : `£${cartState.deliveryFee.toFixed(2)}`;
+
+    const grandTotalEl = document.getElementById('cart-drawer-total');
+    if (grandTotalEl) grandTotalEl.textContent = `£${total.toFixed(2)}`;
+  }
+
+  function modifyCartQty(index, delta) {
+    if (!cartState.items[index]) return;
+    cartState.items[index].qty += delta;
+    if (cartState.items[index].qty <= 0) {
+      cartState.items.splice(index, 1);
+    }
+    updateCartUI();
+  }
+
+  function openCartDrawer() {
+    const drawer = document.getElementById('cart-slide-drawer');
+    const backdrop = document.getElementById('cart-slide-backdrop');
+    if (drawer && backdrop) {
+      backdrop.classList.remove('hidden');
+      setTimeout(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      }, 10);
+    }
+  }
+
+  function closeCartDrawer() {
+    const drawer = document.getElementById('cart-slide-drawer');
+    const backdrop = document.getElementById('cart-slide-backdrop');
+    if (drawer && backdrop) {
+      drawer.classList.add('translate-x-full');
+      backdrop.classList.add('opacity-0');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+    }
+  }
+
+  // Add to basket confirmation
+  function confirmTiffinOrder() {
+    const liveTotal = parseFloat(document.getElementById('live-total-price')?.textContent.replace('£', '')) || 10.19;
+    
+    // Collect chosen items
+    const selectedBread = Array.from(document.querySelectorAll('input[name="item_bread"]:checked')).map(el => el.value).join(', ') || 'Soft Phulkas (4 pcs)';
+    const selectedCurries = Array.from(document.querySelectorAll('input[name="item_curry"]:checked')).map(el => el.value).join(', ') || 'Royal Shahi Paneer, Bhindi Masala';
+    const selectedDal = document.querySelector('input[name="item_dal"]:checked')?.value || 'Jeera Basmati + Dal Tadka';
+    const selectedExtras = Array.from(document.querySelectorAll('input[name="item_extra"]:checked')).map(el => el.value).join(', ');
+
+    const itemDetails = `${selectedBread} • ${selectedCurries} • ${selectedDal}${selectedExtras ? ' • Extras: ' + selectedExtras : ''}`;
+
+    cartState.items.push({
+      id: 'custom-' + Date.now(),
+      name: `${currentTierName} Tiffin Box`,
+      price: liveTotal,
+      details: itemDetails,
+      qty: 1
+    });
+
+    updateCartUI();
+    openCartDrawer();
+  }
+
+  function submitWhatsAppCheckout() {
+    if (cartState.items.length === 0) {
+      alert("Please add at least one tiffin to your basket.");
+      return;
+    }
+
+    const name = document.getElementById('cart-cust-name')?.value || "Customer";
+    const phone = document.getElementById('cart-cust-phone')?.value || "Not provided";
+    const address = document.getElementById('cart-cust-address')?.value || "Park Central, Birmingham";
+    const subtotal = cartState.items.reduce((acc, item) => acc + (item.price * item.qty), 0);
+    const total = subtotal + cartState.deliveryFee;
+
+    let msg = `*New Tiffin Order - TMKG Foods UK*\n`;
+    msg += `📍 48 Alfred Knight Way, Park Central, Birmingham, B15 2BH\n`;
+    msg += `--------------------------------------\n`;
+    msg += `*Customer:* ${name}\n`;
+    msg += `*Phone:* ${phone}\n`;
+    msg += `*Fulfillment:* ${cartState.orderType === 'pickup' ? 'Store Pickup (20m Free)' : 'Doorstep Delivery'}\n`;
+    if (cartState.orderType === 'delivery') {
+      msg += `*Address:* ${address}\n`;
+    }
+    msg += `--------------------------------------\n`;
+    msg += `*ORDER DETAILS:*\n`;
+    cartState.items.forEach((item, i) => {
+      msg += `${i+1}. ${item.name} x${item.qty} = £${(item.price * item.qty).toFixed(2)}\n   _${item.details}_\n`;
+    });
+    msg += `--------------------------------------\n`;
+    msg += `*Grand Total: £${total.toFixed(2)}*\n`;
+    msg += `Please confirm preparation. Thank you!`;
+
+    window.open(`https://wa.me/447557657304?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  // Initial calculation on render
+  document.addEventListener('DOMContentLoaded', () => {
+    calculateBuildTotal();
+
+    // Wire header basket button
+    const headerBasketBtn = document.querySelector('header button.bg-primary-container');
+    if (headerBasketBtn) {
+      headerBasketBtn.addEventListener('click', openCartDrawer);
+    }
+  });
+</script></main>
+
+<!-- Slide-out Cart Drawer -->
+<div id="cart-slide-backdrop" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300" onclick="closeCartDrawer()"></div>
+<div id="cart-slide-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-paper-card border-l border-border-warm z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between shadow-2xl">
+  <!-- Drawer Header -->
+  <div class="p-space-md border-b border-border-warm flex items-center justify-between bg-paper-subtle">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-bold">
+        <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+      </div>
+      <div>
+        <h4 class="font-subheading text-subheading text-on-surface">Your Tiffin Basket</h4>
+        <span class="text-xs text-ink-muted" id="cart-drawer-count">0 items</span>
+      </div>
+    </div>
+    <button class="p-1.5 rounded-lg text-ink-muted hover:text-on-surface hover:bg-paper-card transition-colors" onclick="closeCartDrawer()">
+      <span class="material-symbols-outlined text-[20px]">close</span>
+    </button>
+  </div>
+
+  <!-- Drawer Body -->
+  <div class="flex-1 overflow-y-auto p-space-md space-y-space-md">
+    <div id="cart-drawer-items" class="space-y-space-sm">
+      <!-- Items dynamically injected -->
+    </div>
+
+    <!-- Fulfillment Option -->
+    <div class="pt-3 border-t border-border-warm space-y-2">
+      <span class="text-label-md font-label-md text-on-surface block">Fulfillment Method</span>
+      <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+        <button class="p-2.5 rounded-lg border border-primary bg-primary-container/10 text-primary flex items-center justify-center gap-1.5" id="cart-pickup-btn" onclick="cartState.orderType='pickup'; cartState.deliveryFee=0; updateCartUI(); this.className='p-2.5 rounded-lg border border-primary bg-primary-container/10 text-primary flex items-center justify-center gap-1.5'; document.getElementById('cart-delivery-btn').className='p-2.5 rounded-lg border border-border-warm bg-paper-subtle text-ink-muted flex items-center justify-center gap-1.5'; document.getElementById('cart-address-field').classList.add('hidden');">
+          <span class="material-symbols-outlined text-[16px]">store</span> Store Pickup (Free)
+        </button>
+        <button class="p-2.5 rounded-lg border border-border-warm bg-paper-subtle text-ink-muted flex items-center justify-center gap-1.5" id="cart-delivery-btn" onclick="cartState.orderType='delivery'; cartState.deliveryFee=1.50; updateCartUI(); this.className='p-2.5 rounded-lg border border-primary bg-primary-container/10 text-primary flex items-center justify-center gap-1.5'; document.getElementById('cart-pickup-btn').className='p-2.5 rounded-lg border border-border-warm bg-paper-subtle text-ink-muted flex items-center justify-center gap-1.5'; document.getElementById('cart-address-field').classList.remove('hidden');">
+          <span class="material-symbols-outlined text-[16px]">moped</span> Delivery (£1.50)
+        </button>
+      </div>
+
+      <div class="space-y-2 pt-2">
+        <input type="text" id="cart-cust-name" placeholder="Your Name *" class="w-full px-3 py-2 text-xs rounded-lg bg-paper-base border border-border-warm text-on-surface focus:outline-none" />
+        <input type="tel" id="cart-cust-phone" placeholder="Mobile / WhatsApp Number *" class="w-full px-3 py-2 text-xs rounded-lg bg-paper-base border border-border-warm text-on-surface focus:outline-none" />
+        <input type="text" id="cart-cust-address" placeholder="Birmingham Delivery Address *" class="hidden w-full px-3 py-2 text-xs rounded-lg bg-paper-base border border-border-warm text-on-surface focus:outline-none" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer Footer -->
+  <div class="p-space-md border-t border-border-warm bg-paper-subtle space-y-2">
+    <div class="flex justify-between text-xs text-ink-muted">
+      <span>Subtotal</span>
+      <span id="cart-drawer-subtotal" class="font-semibold text-on-surface">£0.00</span>
+    </div>
+    <div class="flex justify-between text-xs text-ink-muted">
+      <span>Fulfillment</span>
+      <span id="cart-drawer-delivery" class="font-semibold text-pure-veg-green">FREE (Store Pickup)</span>
+    </div>
+    <div class="flex justify-between text-sm font-bold text-on-surface pt-1 border-t border-border-warm/60">
+      <span>Grand Total</span>
+      <span id="cart-drawer-total" class="text-primary text-base font-price-lg">£0.00</span>
+    </div>
+
+    <button class="w-full mt-2 py-3 rounded-lg bg-pure-veg-green text-on-primary font-label-md text-label-md shadow-sm hover:opacity-95 transition-opacity flex items-center justify-center gap-2 active:translate-y-0.5" onclick="submitWhatsAppCheckout()">
+      <span class="material-symbols-outlined text-[18px]">chat</span>
+      <span>Complete Order via WhatsApp</span>
+    </button>
+  </div>
+</div><footer class="w-full bg-paper-subtle text-on-surface py-8 sm:py-10 border-t border-border-warm/60"><div class="max-w-7xl mx-auto px-margin md:px-margin-desktop"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop mb-space-xl"><div><div class="flex items-center gap-space-sm mb-space-sm"><span class="font-headline-sm text-headline-sm text-primary leading-none">TMKG Tiffin Express</span></div><p class="text-body-sm font-body-sm text-ink-muted mb-space-md">TMKG Foods UK Private Limited. Authentic homestyle Indian vegetarian food cooked fresh daily in Park Central, Birmingham.</p><div class="flex flex-wrap items-center gap-space-sm"><div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs bg-paper-card rounded shadow-[0_1px_4px_rgba(33,28,24,0.04)]"><div class="w-4 h-4 rounded-sm border-[1.5px] border-pure-veg-green flex items-center justify-center bg-paper-card"><div class="w-2 h-2 rounded-full bg-pure-veg-green"></div></div><span class="text-label-md font-label-md text-pure-veg-green">100% Pure Veg</span></div><div class="inline-flex items-center px-space-sm py-space-xs bg-paper-card rounded shadow-[0_1px_4px_rgba(33,28,24,0.04)]"><span class="text-label-md font-label-md text-hygiene-gold">FOOD HYGIENE RATING 5 - VERY GOOD</span></div></div></div><div><h4 class="font-subheading text-subheading text-secondary mb-space-md">Ordering &amp; Timings</h4><ul class="space-y-space-xs text-body-sm font-body-sm text-ink-muted"><li><strong class="text-on-surface">Lunch Service:</strong> 11:30–14:30<br/><span class="text-hygiene-gold font-medium">Order by 10:30 AM</span></li><li><strong class="text-on-surface">Dinner Service:</strong> 18:00–21:00<br/><span class="text-hygiene-gold font-medium">Order by 16:30 PM</span></li><li>Open 7 Days a week</li><li>Store Pickup &amp; Birmingham Postcode Delivery</li></ul></div><div><h4 class="font-subheading text-subheading text-secondary mb-space-md">Explore</h4><ul class="space-y-space-xs text-body-sm font-body-sm text-ink-muted"><li><a class="hover:text-primary transition-colors" href="#">Home</a></li><li><a class="hover:text-primary transition-colors" href="#">Smart Tiffin</a></li><li><a class="hover:text-primary transition-colors" href="#">Executive Dabba</a></li><li><a class="hover:text-primary transition-colors" href="#">Royal Maharaja</a></li><li><a class="hover:text-primary transition-colors" href="#">Weekly Subscription</a></li><li><a class="hover:text-primary transition-colors" href="#">Single Dishes &amp; Chaats</a></li><li><a class="hover:text-primary transition-colors" href="#">Catering Enquiries</a></li></ul></div><div><h4 class="font-subheading text-subheading text-secondary mb-space-md">Kitchen &amp; Contact</h4><p class="text-body-sm font-body-sm text-ink-muted mb-space-sm">48 Alfred Knight Way, Park Central, Birmingham, B15 2BH</p><p class="text-body-sm font-body-sm text-ink-muted mb-space-xs"><strong class="text-on-surface">Phone &amp; WhatsApp:</strong><br/><a class="text-primary font-bold hover:underline" href="tel:07557657304">07557 657304</a></p><p class="text-body-sm font-body-sm text-ink-muted">Daily fresh packaging &amp; hot seal tiffins prepared under authentic Gujarati &amp; North Indian culinary methods.</p></div></div><div class="pt-space-lg text-center text-body-sm font-body-sm text-ink-muted space-y-space-xs"><p class="text-[11px] leading-relaxed max-w-4xl mx-auto"><strong>Allergen Notice:</strong> All our food is 100% Pure Vegetarian. Prepared in a kitchen handling dairy, gluten, nuts, and mustard seeds. Full allergen matrix available upon request.</p><p class="text-[12px]">© TMKG Foods UK Private Limited. All rights reserved. TMKG Tiffin Express.</p></div></div></footer></body></html>

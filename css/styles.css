@@ -1,0 +1,110 @@
+/* TMKG Foods UK - Light Culinary Theme Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+:root {
+  --spice-primary: #c2410c; /* Deep terracotta paprika */
+  --spice-primary-hover: #9a3412;
+  --spice-gold: #d97706; /* Turmeric warm gold */
+  --veg-green: #15803d; /* Pure veg emerald */
+  --bg-cream: #faf8f5;
+  --bg-surface: #ffffff;
+  --text-dark: #1c1917; /* Espresso black */
+  --text-muted: #57534e;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #1c1917;
+  background-color: #faf8f5;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: 'Outfit', sans-serif;
+}
+
+.font-serif-accent {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Light Card & Container Styles */
+.light-card {
+  background: #ffffff;
+  border: 1px solid #e7e5e4;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.light-card:hover {
+  transform: translateY(-3px);
+  border-color: #fdba74;
+  box-shadow: 0 12px 20px -3px rgba(194, 65, 12, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+}
+
+/* 3D Canvas Light Studio Container */
+#tiffin-3d-canvas {
+  width: 100%;
+  height: 500px;
+  position: relative;
+  outline: none;
+  cursor: grab;
+  background: radial-gradient(circle at 50% 40%, #ffffff 0%, #f5f2ec 70%, #ede8df 100%);
+  border-radius: 1.5rem;
+}
+
+#tiffin-3d-canvas:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 768px) {
+  #tiffin-3d-canvas {
+    height: 380px;
+  }
+}
+
+/* Floating 3D Controls Pill (Light Studio) */
+.tiffin-control-pill {
+  background: #ffffff;
+  border: 1px solid #e7e5e4;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+}
+
+.tiffin-control-pill:hover {
+  background: #fff7ed;
+  border-color: #ea580c;
+  color: #c2410c;
+}
+
+.tier-card-active {
+  border-color: #ea580c !important;
+  background-color: #fff7ed !important;
+  box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.25) !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f2ec;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6d3d1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ea580c;
+}
+
+/* Subtle Warm Pattern Background */
+.bg-warm-dots {
+  background-image: radial-gradient(#e7e5e4 1px, transparent 1px);
+  background-size: 24px 24px;
+}
