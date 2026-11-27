@@ -1,11 +1,38 @@
-# Temporary Chrome profiles
+# Operating System & Environment
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor Configurations
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Temporary Chrome Profiles & Automation Logs
 .chrome-temp-*
+chrome-temp/
+.temp/
+*.log
 
-# Backup and scratch files
+# Backup & Scratch Files
 *.bak
-*.bak2
-capture_open_dropdown.py
+*.bak*
+*.tmp
+*.temp
+*.py
 
-# Local testing root screenshots
-/screenshot_*.png
-/shot_*.png
+# Local Test Screenshots (keeps production assets in images/ intact)
+screenshot_*.png
+shot_*.png
+/*.png
+!images/*.png
+/*.jpg
+!images/*.jpg
+
+# Experimental & Development Scratch Files
+scripts/
+stitch_*.html
+stride.html
+build.html
+home.html
